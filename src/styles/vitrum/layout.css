@@ -32,8 +32,7 @@
   line-height: 0;
 }
 
-.site-logo img,
-.foot-brand .foot-mark {
+.site-logo img {
   display: block;
   width: auto;
   height: 46px;
@@ -43,15 +42,13 @@
 
 /* Under the pointer the mark gives off its own light: green close to it, cyan further out. */
 @media (hover: hover) and (pointer: fine) {
-  .site-logo:hover img,
-  .foot-brand:hover .foot-mark {
+  .site-logo:hover img {
     filter: drop-shadow(0 0 9px rgba(0, 255, 136, 0.72)) drop-shadow(0 0 26px rgba(0, 212, 255, 0.44));
     transition-duration: 320ms;
   }
 }
 
-.site-logo:focus-visible img,
-.foot-brand:focus-visible .foot-mark {
+.site-logo:focus-visible img {
   filter: drop-shadow(0 0 9px rgba(0, 255, 136, 0.72)) drop-shadow(0 0 26px rgba(0, 212, 255, 0.44));
 }
 

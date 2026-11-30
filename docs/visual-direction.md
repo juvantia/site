@@ -44,7 +44,7 @@ Internal design record for the public site. It captures the goal, how Neon Vitru
 
 | Role | Face | On the site |
 | --- | --- | --- |
-| Wordmark | The SVG master | `public/images/wordmark.svg`, from `style/brand/juvantia-wordmark` (Cinzel 400's outlines, its kerning, 0.12em, two colours, a 0.15 px hairline). In the footer at clamp 22–31 px as the horizontal lockup with the mark; Home's big JUVANTIA is the same file at the old letters' height. The site loads no Cinzel. |
+| Wordmark | The SVG master | `public/images/wordmark.svg`, from `style/brand/juvantia-wordmark` (Cinzel 400's outlines, its kerning, 0.12em, two colours, a 0.15 px hairline). In the footer at clamp 22–31 px alone (without the round mark); Home's big JUVANTIA is the same file at the old letters' height. The site loads no Cinzel. |
 | Main menu | Barlow 600 | 20 px / 0.1em in the header, the top dock and the phone dock (rule 8 of the guide). |
 | Titles | Barlow 700 | Page title clamp 44–86 px (phone 38–56 px); section title 32–48 px; plate title 24 px (phone 20 px); a panel's title 30 px. |
 | Values and readouts | Barlow 600 | Readout values 30 px with labels 12 px / 0.18em above them; the timeline's durations; the € sign. |
@@ -68,7 +68,7 @@ Internal design record for the public site. It captures the goal, how Neon Vitru
   - The sections keep 20 px and scroll sideways; the edge where more waits fades, and the open section comes into view.
   - The header then shows only DOWNLOADS.
 - **The footer is black.** The land sinks into the night.
-  - Emblem with the canonical wordmark, and the social marks as flat keys (Reddit is r/juvantia_org).
+  - Canonical wordmark alone (no round mark), and the social marks as flat keys (YouTube, Reddit `r/juvantia_org`, GitHub, Spotify, contact email; no X).
   - Tabularium and Forum as lines of words: an emblem-ink icon, the name, a cyan ↗ and the sentence.
   - The base row: © on the left, FAQ and LEGAL on the right.
 
