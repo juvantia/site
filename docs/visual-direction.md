@@ -54,7 +54,7 @@ Internal design record for the public site. It captures the goal, how Neon Vitru
 
 - **Neon is light only:** rims, glows, icons, live marks. Titles and values are white, and text uses the white tiers.
 - **Cyan is the way:** links (never underlined), chevrons, ↗.
-- **Green is life:** Custodia's ACTIVE mark, and OPERATIONS LIVE on the Domus timeline.
+- **Green is life:** OPERATIONS LIVE on the Domus timeline.
 - **Red only for alarm, and the site has none.** The old yellow and red paths, the red Colosseum, the red passkey card and the red 404 are gone: a path is named by its words, and the installation and service windows are white.
 
 ## 4. The shell
@@ -125,7 +125,7 @@ Internal design record for the public site. It captures the goal, how Neon Vitru
   - Words (2026-12-13): no "yield" for money, on any page: say revenue or earnings. Gas is sponsored by the Juvantia Operator, not the Foundation. The waitlist promises the major updates from JUVANTIA, big events only, not a first drive: some people come to put up a Domus and earn there. The block, the letters and the Privacy Policy state the same purpose; change them together.
   - EARN IN EUROS (2026-12-13), after ONE DOCK FOR ALL: build and sell, rent out, take jobs, in the lead's words; the readout answers one question in three steps: PAID IN EUR, PAID BY SMART CONTRACT, PAID OUT TO YOUR BANK. Never "0% commission" here: the contracts take a tax to the Aerarium. The photo's place stands empty until the lead gives the picture. The line between words and photo stands at one place in every plate of a page (Home, Domus, Entertainment): no `--media` of a plate's own where a page has several.
   - UNIFIED NETWORK became **ONE DOCK FOR ALL**: not a grid but the promise that every charger is the same Juvantia dock and every rover is built to fit it. Its readout: JUVANTIA DOCK 4-PIN MAGNETIC, VOLTAGE 12.6V DC, FITS EVERY ROVER. NIGHT LIGHTING 160+ went with the grid.
-  - ASSET PROTECTION left Home for Economics, where ABSOLUTE ASSET PROTECTION already stood: one plate now, with the physical perimeter and Custodia in it.
+  - ASSET PROTECTION left Home for Economics, where ABSOLUTE ASSET PROTECTION already stood: one plate now, with the physical perimeter and Custodia in it. The Custodia clip is a How To Mechatronics video: its credit and link stay with it (the link was lost once, in April 2026).
   - The letter's links open `/waitlist` (`#confirm=` or `#leave=`), a **moment** taken from Juvantia Auth's ACCESS GRANTED at the lead's word: the JUVANTIA wordmark, one plate a little above the centre, "Juvantia Proving Ground" at the foot; no menu, docks or keys. WAITLIST waits with CONFIRMING or UNSUBSCRIBING and the white beam on its rim, the beam closes its circle, the rim flashes green, the word becomes CONFIRMED or UNSUBSCRIBED. Success is the word alone. EXPIRED and FAILED flash red and say in a sentence what to do. A first version, the 404 page's form with a title and a sentence, was rejected. On a local server `/waitlist?show=confirm|leave|unknown|failed` plays each answer.
   - The letter itself is dark, loads nothing from outside, and is written in `auth/src/lib/waitlist/letter.ts`.
   - The fonts are served by us (`public/fonts`, `fonts.css`): Google Fonts handed every visitor's address to Google.

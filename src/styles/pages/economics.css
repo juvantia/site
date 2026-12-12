@@ -58,6 +58,12 @@
   justify-self: end;
 }
 
+/* Somebody else's video: the credit stands clear of the author's own mark in the lower left corner. */
+.media-caption.is-credit {
+  right: 18px;
+  left: auto;
+}
+
 /* What guards an asset: the fingerprint for the funds, the shield for the ground, both in the emblem's ink. */
 .guard {
   position: relative;
@@ -117,6 +123,10 @@
 }
 
 @media (max-width: 760px) {
+  .credit-name {
+    display: none;
+  }
+
   .economics-head .page-photo {
     --ratio: 1528 / 703 !important;
   }

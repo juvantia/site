@@ -244,10 +244,6 @@
   text-shadow: none;
 }
 
-.media-caption .state-live {
-  color: var(--vt-green);
-}
-
 /* Two photos of one subject: they cross-fade; flat controls and a count, never dots. */
 .switch-img {
   opacity: 0;
