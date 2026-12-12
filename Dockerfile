@@ -4,6 +4,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --legacy-peer-deps
 COPY . .
+# Opens the waitlist: the block on Home, the page its letters lead to and its part of the Privacy Policy.
+ENV PUBLIC_WAITLIST_URL=https://api.juvantia.org/v1/waitlist
 RUN npm run build
 
 # Production Stage — serve static files with Nginx

@@ -15,7 +15,7 @@ import { WAITLIST_OPEN } from '../lib/waitlist';
     <div class="plates plates--narrow">
       <Plate id="privacy" title="Privacy Policy">
         <span class="vt-plate-label" slot="meta">Last updated: December 2026</span>
-        <p class="plate-text">We believe in minimizing data collection. This site sets no cookies and uses no analytics services or advertising pixels, so we do not track your behavior here or across the internet.</p>
+        <p class="plate-text">We believe in minimizing data collection. This site sets no cookies and has no advertising pixels. We count visits, but we do not track you across the internet.</p>
         <ul class="row-list">
           <li>
             <h3 class="row-title">Who is responsible</h3>
@@ -29,6 +29,10 @@ import { WAITLIST_OPEN } from '../lib/waitlist';
             <h3 class="row-title">How we use it</h3>
             <p class="row-text">We use this data solely to process your application, verify your eligibility for the compound, and contact you regarding your citizenship status. We do not sell or share your data with third parties.</p>
           </li>
+          <li>
+            <h3 class="row-title">Visit statistics</h3>
+            <p class="row-text">We use Cloudflare Web Analytics to see how many people visit our pages, where they come from and how fast the pages load. It works without cookies, stores nothing on your device and does not build a profile of you. The legal basis is our legitimate interest in knowing how the site is used (GDPR, Article 6(1)(f)).</p>
+          </li>
           {WAITLIST_OPEN && (
             <li>
               <h3 class="row-title">Waitlist</h3>
@@ -37,11 +41,11 @@ import { WAITLIST_OPEN } from '../lib/waitlist';
           )}
           <li>
             <h3 class="row-title">Who handles it for us</h3>
-            <p class="row-text">Hetzner in Germany hosts our servers, Cloudflare carries the traffic to our sites, and Migadu in Switzerland delivers our letters. They handle data only on our behalf.</p>
+            <p class="row-text">Hetzner in Germany hosts our servers, Cloudflare carries the traffic to our sites and counts the visits, and Migadu in Switzerland delivers our letters. They handle data only on our behalf.</p>
           </li>
           <li>
             <h3 class="row-title">Your rights</h3>
-            <p class="row-text">You can ask us for a copy of your data, have it corrected or deleted, and withdraw your consent at any time. You can also complain to the data protection authority of your country. Write to <a class="text-link" href="mailto:info@juvantia.org">info@juvantia.org</a>.</p>
+            <p class="row-text">You can ask us for a copy of your data, have it corrected or deleted, object to how we use it, and withdraw your consent at any time. You can also complain to the data protection authority of your country. Write to <a class="text-link" href="mailto:info@juvantia.org">info@juvantia.org</a>.</p>
           </li>
         </ul>
       </Plate>
