@@ -6,101 +6,87 @@ import TabsPlate from '../components/vitrum/TabsPlate.astro';
 import TabPanel from '../components/vitrum/TabPanel.astro';
 import '../styles/pages/robulus.css';
 
-const HARDWARE = [
-  'High-Output Battery Pack',
-  'Drive Motors',
-  'LED Headlight Modules',
-  'HD Camera Module',
-  'Telemetry Antenna',
-  'Microphone',
-  'Audio Speaker',
+// The line-up shows examples, never a catalogue: four prototypes without names, two rovers still being built, and more
+// behind them that fade away, because the choice has no end.
+const PROTOTYPES = [
+  { src: '/images/robulus-prototype-1.webp', alt: 'Prototype rover with a grey closed body on tracks' },
+  { src: '/images/robulus-prototype-2.webp', alt: 'Prototype rover with a blue faceted body and a roof beacon on tracks' },
+  { src: '/images/robulus-prototype-3.webp', alt: 'Prototype rover with a low green body and a camera on its roof, on tracks' },
+  { src: '/images/robulus-prototype-4.webp', alt: 'Prototype rover with a tall brown body and an antenna on tracks' },
 ];
+const IN_DEVELOPMENT = ['/images/robulus-concept-1.webp', '/images/robulus-concept-2.webp'];
+const BEYOND = ['/images/robulus-concept-2.webp', '/images/robulus-concept-3.webp', '/images/robulus-concept-1.webp'];
 ---
 
 <MainLayout
   title="Robulus — JUVANTIA"
-  description="Robulus is a teleoperated mini-robot for the JUVANTIA park. Learn how to build, register and deploy your own Robulus into the open-air park."
-  ogImage="https://juvantia.org/images/ROBULUS.png"
+  description="Robulus is a teleoperated rover in the JUVANTIA park. Buy a ready-made one from home and drive it at once, or build your own on the Juvantia PCB and ship it to the park."
+  ogImage="https://juvantia.org/images/ROBULUS.png?v=20261212"
 >
-  <PageHead title="Robulus" class="robulus-head" photo={{ src: '/images/ROBULUS.png', alt: 'Robulus', width: 1024, height: 1024 }}>
-    <p>Deploy, order, or engineer your teleoperated rover</p>
+  <PageHead title="Robulus" class="robulus-head" photo={{ src: '/images/robulus-blueprint.webp', alt: 'Robulus', width: 1448, height: 1086 }}>
+    <p>Buy or build your teleoperated rover</p>
   </PageHead>
 
   <section class="page-section wrap" aria-labelledby="paths-title">
-    <SectionHead id="paths-title" eyebrow="Three paths — one destination" title="Own your Robulus" />
+    <SectionHead id="paths-title" eyebrow="Two paths — one destination" title="Own your Robulus" />
 
     <TabsPlate
-      label="Robulus build paths"
+      label="Ways to own a Robulus"
       tabs={[
-        { id: 'easy', label: 'Easy', tail: 'path' },
-        { id: 'medium', label: 'Medium', tail: 'path' },
-        { id: 'hard', label: 'Hard', tail: 'path' },
+        { id: 'buy', label: 'Buy & drive' },
+        { id: 'build', label: 'Build & ship' },
       ]}
     >
-      <TabPanel id="easy" open>
+      <TabPanel id="buy" open>
         <header class="panel-head">
-          <h3 class="panel-title">Buy in park</h3>
-          <p class="plate-text">Buy a ready-made Robulus directly inside the park and instantly access its remote control. You only need to choose:</p>
+          <h3 class="panel-title">Already in the park</h3>
+          <p class="plate-text">Choose a ready-made Robulus in the <a href="/downloads">app</a> without leaving home. It already stands in the park, so its controls are yours the moment you buy it.</p>
+          <p class="plate-text">Independent teams and professional makers build the rovers and sell them to anyone who wants to drive. The ones below are prototypes, shown only as examples of how different a Robulus can be.</p>
         </header>
-        <div class="plate-points is-three is-ruled build-parts">
-          <div class="point">
-            <h4 class="point-title">Chassis options</h4>
-            <div class="tile-row">
-              <figure class="tile"><img src="/images/shassis1.webp" alt="Chassis Option 1" width="800" height="800" loading="lazy" decoding="async" /></figure>
-              <figure class="tile"><img src="/images/shassis2.webp" alt="Chassis Option 2" width="900" height="900" loading="lazy" decoding="async" /></figure>
-            </div>
-          </div>
-          <div class="point">
-            <h4 class="point-title">Body shell options</h4>
-            <figure class="tile" style="--ratio: 1024 / 707"><img src="/images/body.jpg" alt="3D Body Option" width="1024" height="707" loading="lazy" decoding="async" /></figure>
-          </div>
-          <div class="point">
-            <h4 class="point-title">Hardware suite</h4>
-            <ul class="row-list is-compact">
-              {HARDWARE.map((item) => <li>{item}</li>)}
-            </ul>
-          </div>
-        </div>
+        <ul class="fleet">
+          {PROTOTYPES.map(({ src, alt }) => (
+            <li class="fleet-bay">
+              <figure class="tile"><img src={src} alt={alt} width="800" height="800" loading="lazy" decoding="async" /></figure>
+              <p class="fleet-state">Prototype</p>
+            </li>
+          ))}
+          {IN_DEVELOPMENT.map((src) => (
+            <li class="fleet-bay">
+              <figure class="tile"><img src={src} alt="A Robulus in the dark, its headlights on" width="800" height="800" loading="lazy" decoding="async" /></figure>
+              <p class="fleet-state">In development</p>
+            </li>
+          ))}
+          {BEYOND.map((src) => (
+            <li class="fleet-bay is-beyond" aria-hidden="true">
+              <figure class="tile"><img src={src} alt="" width="800" height="800" loading="lazy" decoding="async" /></figure>
+            </li>
+          ))}
+        </ul>
       </TabPanel>
 
-      <TabPanel id="medium">
-        <header class="panel-head">
-          <h3 class="panel-title">Custom Mercatus order</h3>
-          <p class="plate-text">Find a contributor on mercatus.juvantia.org to commission a custom build and delivery of your Robulus. You can also order the 3D body shell from a separate contributor.</p>
-        </header>
-        <div class="plate-points is-ruled">
-          <div class="point">
-            <h4 class="point-title">Commission assembly on Mercatus</h4>
-            <p class="point-text">Find a contributor on <a href="https://mercatus.juvantia.org" target="_blank" rel="noopener noreferrer">mercatus.juvantia.org</a> and order a custom build and delivery of your Robulus directly to the park.</p>
-          </div>
-          <div class="point">
-            <h4 class="point-title">Separate 3D body order</h4>
-            <p class="point-text">You can commission the 3D-printed body shell from a different contributor for maximum modularity.</p>
-          </div>
-        </div>
-      </TabPanel>
-
-      <TabPanel id="hard">
-        <header class="panel-head">
-          <h3 class="panel-title">Full customization</h3>
-          <p class="plate-text">Design your custom robot according to official specifications. Ship the required parts by delivery to the park. The park can 3D print the body shell and assemble your Robulus on-site if it matches requirements. Use the official Juvantia Robulus Platform PCB or design your own.</p>
-        </header>
+      <TabPanel id="build">
         <div class="plate-split">
-          <ul class="row-list">
-            <li>
-              <h4 class="row-title">Official specification design</h4>
-              <p class="row-text">Design your robot according to official specifications and ship the required hardware components by parcel delivery directly to the park.</p>
-            </li>
-            <li>
-              <h4 class="row-title">Park print &amp; assembly</h4>
-              <p class="row-text">The park can 3D print the body shell and assemble your Robulus on-site if it meets technical compliance standards.</p>
-            </li>
-            <li>
-              <h4 class="row-title">PCB architecture freedom</h4>
-              <p class="row-text">You can utilize the official Juvantia Robulus Platform PCB or engineer your own bespoke printed circuit board.</p>
-            </li>
-          </ul>
-          <figure class="tile" style="--ratio: 1024 / 768"><img src="/images/PCB.jpg" alt="Juvantia Robulus PCB" width="1024" height="768" loading="lazy" decoding="async" /></figure>
+          <div class="build-copy">
+            <header class="panel-head">
+              <h3 class="panel-title">Your own Robulus</h3>
+              <p class="plate-text">Build any rover you can think of, for any lawful purpose, to the <a href="https://tabularium.juvantia.org/corpus/robulus/" target="_blank" rel="noopener noreferrer">specifications in Tabularium</a>. Then ship it to the park and drive it from home.</p>
+            </header>
+            <ol class="row-list">
+              <li>
+                <h4 class="row-title">Design it to the specifications</h4>
+                <p class="row-text">Tabularium sets the limits for size, weight, power and lights. The chassis, the body and the purpose are up to you.</p>
+              </li>
+              <li>
+                <h4 class="row-title">Buy the Juvantia PCB</h4>
+                <p class="row-text">Every Robulus runs on the Juvantia Robulus Platform board. Motors, cameras, lights, servos and the battery connect to it, and it speaks Junctum, our own protocol, with the docks and gates nearby.</p>
+              </li>
+              <li>
+                <h4 class="row-title">Ship it to the park</h4>
+                <p class="row-text">Send the finished rover by any parcel service. The park receives it, registers it and puts it into operation.</p>
+              </li>
+            </ol>
+          </div>
+          <figure class="board"><img src="/images/PCB.webp" alt="Juvantia Robulus Platform PCB" width="1376" height="1084" loading="lazy" decoding="async" /></figure>
         </div>
       </TabPanel>
     </TabsPlate>

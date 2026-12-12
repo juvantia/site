@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://juvantia.org',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/waitlist') })],
   output: 'static',
   compressHTML: true,
   build: {

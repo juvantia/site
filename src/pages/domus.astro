@@ -19,9 +19,9 @@ const STEPS: { title: string; description: string; duration: string; phase: Phas
 <MainLayout
   title="Domus — JUVANTIA"
   description="A Domus is your private shelter sector inside the JUVANTIA park. Store and charge your Robulus, mount solar panels, and build your operational base."
-  ogImage="https://juvantia.org/images/DOMUS1.png"
+  ogImage="https://juvantia.org/images/DOMUS1.png?v=20261212"
 >
-  <PageHead title="Domus" photo={{ src: '/images/DOMUS1.png', alt: 'Domus Structure', width: 1248, height: 832, caption: 'Domus · Juvantia park' }}>
+  <PageHead class="domus-head" title="Domus" photo={{ src: '/images/domus-blueprint.webp', alt: 'Blueprint of a Domus', width: 1448, height: 1086 }}>
     <p>Your permanent base inside JUVANTIA. Build a structure on a licensed sector — charge your Robulus, run a business, shape the park's cityscape.</p>
   </PageHead>
 
@@ -39,7 +39,7 @@ const STEPS: { title: string; description: string; duration: string; phase: Phas
           </div>
           <div class="point">
             <h3 class="point-title">Connected to the city grid</h3>
-            <p class="point-text">Receive 12V from the city grid and get billed for every watt consumed. Full metering, transparent settlement.</p>
+            <p class="point-text">Receive 48&nbsp;V from the city grid and get billed for every watt consumed. Full metering, transparent settlement.</p>
           </div>
         </div>
       </Plate>
@@ -103,22 +103,22 @@ const STEPS: { title: string; description: string; duration: string; phase: Phas
   <section class="page-section wrap" id="electrical" aria-labelledby="electrical-title">
     <SectionHead id="electrical-title" title="Electrical connection" />
     <div class="plates">
-      <Plate id="external" heading="h3" title="External connection" media style="--media: 0.72fr">
-        <figure class="plate-media is-product" slot="media">
-          <img src="/images/2-Pin-AMP-Superseal-Female-Automotive-Connector.webp" alt="1.5mm 2Pin AMP Superseal connector" width="800" height="800" loading="lazy" decoding="async" />
-          <figcaption class="media-name">1.5mm 2Pin AMP Superseal · 12V</figcaption>
+      <Plate id="external" heading="h3" title="External connection" media>
+        <figure class="plate-media" slot="media" style="--ratio: 4 / 3; --focus: 40% 35%">
+          <img src="/images/domus-ethernet.webp" alt="Inside a Domus: an orange twisted-pair cable comes in through the wall and plugs into the Juvantia board" width="1280" height="960" loading="lazy" decoding="async" />
+          <figcaption class="media-caption">Ethernet · 48 V PoE</figcaption>
         </figure>
-        <p class="plate-text">All Domus structures connect to the park grid via the standard 12V <strong>1.5mm 2Pin AMP Superseal</strong> plug connector.</p>
-        <p class="plate-note is-aside">This 1.5mm 2Pin AMP Superseal connector powers your Domus from the JUVANTIA park electrical network.</p>
+        <p class="plate-text">One <strong>twisted-pair cable</strong> comes into your Domus and carries both 48&nbsp;V power and the park network, by Ethernet PoE.</p>
+        <p class="plate-text">It goes through the wall and plugs straight into the <strong>Juvantia Domus board</strong> inside. You buy the board from us, as you do for a Robulus; in the park, we simply plug the cable in.</p>
       </Plate>
 
-      <Plate id="internal" heading="h3" title="Internal charging" media style="--media: 0.72fr">
-        <figure class="plate-media is-product" slot="media">
-          <img src="/images/4P.jpg" alt="4-pin magnetic connector" width="800" height="800" loading="lazy" decoding="async" />
-          <figcaption class="media-name">JUVANTIA Standard · 4-Pin Magnetic</figcaption>
+      <Plate id="internal" heading="h3" title="Internal charging" media>
+        <figure class="plate-media" slot="media" style="--ratio: 4 / 3; --focus: 45% 45%">
+          <img src="/images/domus-dock.webp" alt="Juvantia dock on the wall of a Domus: an orange funnel with a four-pin connector inside a graphite frame" width="1280" height="960" loading="lazy" decoding="async" />
+          <figcaption class="media-caption">Juvantia dock · 4-pin magnetic</figcaption>
         </figure>
-        <p class="plate-text">Inside your Domus, you can choose how to charge your Robulus. We recommend the <strong>JUVANTIA Standard Pogo Magnetic 4P</strong> for maximum compatibility.</p>
-        <p class="plate-note is-aside">To ensure your Domus can be resold to another participant—use a stepper-motor-driven height-adjustable charging unit (<a class="text-link" href="https://tabularium.juvantia.org">detailed instructions here</a>).</p>
+        <p class="plate-text">Every Domus has a <strong>Juvantia dock</strong> inside. The Robulus drives into the funnel, the dock moves to meet it, and the magnets close the contact. The board turns the 48&nbsp;V into the 12.6&nbsp;V that charges the rover's battery.</p>
+        <p class="plate-text">The dock stands at one set height in every Domus, so any Robulus can charge in any of them, and a Domus can pass to a new owner as it is.</p>
       </Plate>
     </div>
   </section>

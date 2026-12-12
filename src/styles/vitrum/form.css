@@ -1,0 +1,129 @@
+/* ---------- A field: a recess in the glass, darker than the plate; it listens in cyan (the forum's field) ---------- */
+.vt-field {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin: 0;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 1px 0 rgba(0, 0, 0, 0.6);
+  font: 600 16px/1 var(--vt-grotesk);
+  color: var(--vt-white);
+  caret-color: var(--vt-cyan);
+  outline: none;
+  appearance: none;
+  transition: box-shadow 200ms ease, background-color 200ms ease, opacity 200ms ease;
+}
+
+.vt-field::placeholder {
+  color: var(--vt-ink-3);
+  opacity: 1;
+}
+
+.vt-field:focus {
+  background: rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.55), 0 0 0 3px rgba(0, 212, 255, 0.08), inset 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.vt-field[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px rgba(255, 71, 87, 0.7), 0 0 0 3px rgba(255, 71, 87, 0.08), inset 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* The browser's autofill keeps the glass dark. */
+.vt-field:-webkit-autofill {
+  -webkit-text-fill-color: var(--vt-white);
+  transition: background-color 99999s ease 0s;
+}
+
+/* ---------- The waitlist: the promise on the left, one field and one key on the right ---------- */
+.waitlist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.waitlist-lead {
+  font: 600 clamp(19px, 1.7vw, 22px)/1.45 var(--vt-grotesk);
+  color: var(--vt-white);
+  text-wrap: balance;
+}
+
+.waitlist-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.waitlist-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.waitlist-row .deck-key {
+  min-width: 148px;
+}
+
+.waitlist-form[aria-busy='true'] .vt-field {
+  opacity: 0.6;
+}
+
+.waitlist-form[aria-busy='true'] .deck-key {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.waitlist-say {
+  margin-top: 12px;
+  font: 600 14.5px/1.5 var(--vt-grotesk);
+  color: var(--vt-red);
+}
+
+.waitlist-note {
+  margin-top: 14px;
+  max-width: 58ch;
+  font: 500 13.5px/1.55 var(--vt-grotesk);
+  color: var(--vt-ink-3);
+  text-wrap: pretty;
+}
+
+.waitlist-done {
+  outline: none;
+}
+
+.waitlist-done .waitlist-lead {
+  overflow-wrap: anywhere;
+}
+
+.waitlist-done .plate-text {
+  margin-top: 8px;
+}
+
+/* A field no person sees; a machine that fills every field gives itself away. */
+.waitlist-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .waitlist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .waitlist-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .waitlist-row .deck-key {
+    width: 100%;
+  }
+}

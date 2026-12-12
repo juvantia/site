@@ -9,6 +9,8 @@ import { mountPhoneDock, mountTopDock } from './vitrum/docks';
 import { heroParallax, mountEntrances } from './vitrum/motion';
 import { mountFaq } from './vitrum/faq';
 import { mountDownloadMenu } from './vitrum/download-menu';
+import { mountWaitlist } from './vitrum/waitlist';
+import { mountWaitlistLetter } from './vitrum/waitlist-letter';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const cleanups: (() => void)[] = [];
@@ -32,6 +34,8 @@ const start = () => {
   each('[data-download-menu]', mountDownloadMenu);
   each('[data-switch]', mountSwitch);
   each('[data-faq]', mountFaq);
+  each('[data-waitlist]', mountWaitlist);
+  each('[data-waitlist-letter]', mountWaitlistLetter);
   each('[data-mail]', (button) => {
     button.addEventListener('click', writeMail);
     return () => button.removeEventListener('click', writeMail);

@@ -87,18 +87,38 @@
   color: var(--vt-ink-2);
 }
 
+/* Beside its photo a plate is narrow on a small window: the values step down, so that none runs under the photo. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .plate--media .readout-item {
+    padding-inline: 12px;
+  }
+
+  .plate--media .readout-item:first-child {
+    padding-left: 0;
+  }
+
+  .plate--media .readout dt {
+    letter-spacing: 0.1em;
+  }
+
+  .plate--media .readout dd {
+    font-size: 24px;
+  }
+}
+
 @media (max-width: 760px) {
-  /* On a phone a plate's readout is a list: the label on the left, its value on the right. */
-  .plate-body-readout {
+  /* On a phone a plate's readout is a list: the label on the left, its value on the right.
+     Both classes: plate.css comes later and sets the columns of a wide screen. */
+  .readout.plate-body-readout {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 0;
   }
 
-  .plate-body-readout::before {
+  .readout.plate-body-readout::before {
     display: none;
   }
 
-  .plate-body-readout .readout-item {
+  .readout.plate-body-readout .readout-item {
     flex-direction: row;
     align-items: baseline;
     justify-content: space-between;
@@ -106,8 +126,8 @@
     padding: 13px 0 12px;
   }
 
-  .plate-body-readout .readout-item::before,
-  .plate-body-readout .readout-item + .readout-item::before {
+  .readout.plate-body-readout .readout-item::before,
+  .readout.plate-body-readout .readout-item + .readout-item::before {
     content: '';
     position: absolute;
     top: 0;
@@ -119,7 +139,7 @@
     background: linear-gradient(90deg, var(--vt-hairline), var(--vt-hairline) 70%, transparent);
   }
 
-  .plate-body-readout dd {
+  .readout.plate-body-readout dd {
     font-size: 22px;
   }
 }

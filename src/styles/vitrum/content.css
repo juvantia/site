@@ -54,6 +54,12 @@
   border-radius: 2px;
 }
 
+/* Several short statements one under another, beside a photo. */
+.plate-points.is-stacked {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
 /* Several short statements side by side inside one plate, parted by hairlines. */
 .plate-points.is-three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -204,36 +210,6 @@
   object-fit: cover;
 }
 
-/* A product's photo shown at its own size in the plate's recess, its name beneath. */
-.plate-media.is-product {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 32px 28px;
-  background:
-    radial-gradient(60% 70% at 50% 45%, rgba(255, 255, 255, 0.05), transparent 70%),
-    #020504;
-}
-
-.plate-media.is-product > img {
-  position: static;
-  width: min(240px, 100%);
-  height: auto;
-  aspect-ratio: 1 / 1;
-  border-radius: 6px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.plate-media .media-name {
-  font: 600 11px/1.3 var(--vt-grotesk);
-  letter-spacing: 0.16em;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--vt-ink-2);
-}
-
 @media (max-width: 1000px) {
   .plate-points.is-four {
     grid-template-columns: minmax(0, 1fr);
@@ -256,20 +232,11 @@
   .plate-split {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .plate-media.is-product {
-    aspect-ratio: auto;
-    padding: 28px 24px;
-  }
 }
 
 @media (max-width: 760px) {
   .panel-title {
     font-size: 24px;
-  }
-
-  .plate-media.is-product > img {
-    width: min(200px, 100%);
   }
 
   .plate-points.is-three,

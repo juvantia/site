@@ -1,20 +1,22 @@
 ---
 // A plate: smoked glass in the Civitas silhouette. The title stands in the raised tab, a small label or value may stand
-// at the head's right, a photo may fill the plate's right side; plates are never pressed.
+// at the head's right, a photo may fill the plate's right side; plates are never pressed. A plate that waits for an
+// answer carries a key's waiting light on its rim.
 interface Props {
   title: string;
   id?: string;
   heading?: 'h1' | 'h2' | 'h3';
   media?: boolean;
+  waits?: boolean;
   class?: string;
   style?: string;
 }
 
-const { title, id, heading: Heading = 'h2', media = false, class: className = '', style } = Astro.props;
+const { title, id, heading: Heading = 'h2', media = false, waits = false, class: className = '', style } = Astro.props;
 const titleId = id ? `${id}-title` : undefined;
 ---
 
-<section class:list={['vt-plate', className, { 'plate--media': media }]} id={id} data-plate style={style} aria-labelledby={titleId}>
+<section class:list={['vt-plate', className, { 'plate--media': media }]} id={id} data-plate data-waits={waits || undefined} style={style} aria-labelledby={titleId}>
   <div class="vt-plate-stage">
     <div class="vt-plate-glass">
       <span class="vt-plate-signal" aria-hidden="true"></span>

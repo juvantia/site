@@ -20,10 +20,10 @@ const ENGINES = [
   {
     id: 'co-owning',
     title: 'Co-owning physical assets',
-    text: 'Every hardware asset in the park is registered as an onchain RWA divided into 100,000 Asset Partition Units (APU). Co-owners participate in physical economics:',
+    text: 'Every hardware asset in the park is registered as an onchain RWA divided into 100,000 Asset Passport Units (APU). Co-owners participate in physical economics:',
     items: [
-      { title: 'Operational Rental Yield', desc: 'When rovers are rented by operators or execute paid tasks, gross revenues stream into the asset contract.' },
-      { title: 'Automated Balance Split', desc: 'Revenue splits programmatically into operatingBalance (maintenance, parts, electricity) and distributablePool (shareholder yield).' },
+      { title: 'Operational Rental Revenue', desc: 'When rovers are rented by operators or execute paid tasks, gross revenues stream into the asset contract.' },
+      { title: 'Automated Balance Split', desc: 'Revenue splits programmatically into operatingBalance (maintenance, parts, electricity) and distributablePool (co-owner earnings).' },
       { title: 'Trade Hub Liquidity', desc: 'Buy and sell APU fractional shares instantly on the onchain order book with 0% park commission fees.' },
       { title: 'Infrastructure Ownership', desc: 'Co-own rovers, automated fast-charging docks, Domus workshop sectors, and telemetry towers.' },
     ],
@@ -42,7 +42,7 @@ const ENGINES = [
 
   <section class="page-section wrap" id="engines" aria-labelledby="engines-title">
     <SectionHead id="engines-title" title="Two value engines">
-      <p>Economic value in Juvantia is anchored directly to physical reality. Operators earn by fulfilling real tasks, while asset co-owners earn continuous yield from hardware utilization.</p>
+      <p>Economic value in Juvantia is anchored directly to physical reality. Operators earn by fulfilling real tasks, while asset co-owners earn a share of the revenue their hardware brings in.</p>
     </SectionHead>
     <div class="plates">
       {ENGINES.map((engine) => (
@@ -85,7 +85,7 @@ const ENGINES = [
           <div class="point">
             <p class="point-eyebrow">Core park services</p>
             <h3 class="point-title is-large">City protocols</h3>
-            <p class="point-text">Official, audited smart contracts powering core park interactions: automated rover leasing, dock charging settlements, APU profit distribution, and maintenance escrows. Zero gas overhead—sponsored by the Juvantia Foundation.</p>
+            <p class="point-text">Official, audited smart contracts powering core park interactions: automated rover leasing, dock charging settlements, APU profit distribution, and maintenance escrows. Zero gas overhead—sponsored by the Juvantia Operator.</p>
           </div>
           <div class="point">
             <p class="point-eyebrow">Open EVM architecture</p>
@@ -95,14 +95,26 @@ const ENGINES = [
         </div>
       </Plate>
 
-      <Plate id="protection" title="Absolute asset protection">
+      <Plate id="protection" title="Absolute asset protection" media style="--media: 0.9fr">
+        <figure class="plate-media" slot="media" style="--ratio: 16 / 9; --focus: 50% 60%">
+          <img src="/images/kustodia.gif" alt="A Custodia rover on night patrol, its red and blue lights on" width="400" height="225" loading="lazy" decoding="async" />
+          <figcaption class="media-caption">Custodia · <span class="state-live">Active</span></figcaption>
+        </figure>
         <p class="plate-text">Assets and funds are held in non-custodial Smart Accounts (ERC-4337), protected by biometric passkeys with zero seed-phrase vulnerability.</p>
-        <div class="passkey">
-          <span class="passkey-mark" aria-hidden="true"></span>
-          <div class="passkey-copy">
+        <div class="guard">
+          <span class="guard-mark is-passkey" aria-hidden="true"></span>
+          <div class="guard-copy">
             <p class="point-eyebrow">WebAuthn &amp; Account Abstraction</p>
             <h3 class="point-title is-large">Biometric passkey security</h3>
             <p class="point-text">Every asset transfer, rover lease, or service settlement requires authorization through your personal device’s native biometrics (FaceID or TouchID). No complex private key storage or seed phrase loss. Hardware-level cryptographic security ensures complete defense against unauthorized access or control takeover.</p>
+          </div>
+        </div>
+        <div class="guard">
+          <span class="guard-mark is-perimeter" aria-hidden="true"></span>
+          <div class="guard-copy">
+            <p class="point-eyebrow">On the ground</p>
+            <h3 class="point-title is-large">Physical perimeter</h3>
+            <p class="point-text">Fully secured site with strict guarantee against manual tampering. No unauthorized physical access — ever.</p>
           </div>
         </div>
       </Plate>

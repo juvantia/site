@@ -6,7 +6,7 @@ This document compiles the core text content of the JUVANTIA main website (`juva
 
 ## 1. Homepage Overview (https://juvantia.org)
 
-Juvantia is a persistent, teleoperated outdoor proving ground spanning 8 hectares of engineered infrastructure. It features a distributed 12V power grid, full Wi-Fi coverage, and operates with human access restricted during active hours.
+Juvantia is a persistent, teleoperated outdoor proving ground spanning 8 hectares of engineered infrastructure. It features a distributed 48 V power grid, full Wi-Fi coverage, and operates with human access restricted during active hours.
 
 ### Robulus Roles & Upgrades
 - **Basic Rover:** A simple open-frame Robulus with basic suspension — perfect for driving around the park.
@@ -60,7 +60,7 @@ To install a Domus, co-owners must hold a licensed sector:
 ### Installation & Specifications
 - **Timeline:** Installation occurs during designated 3-6 month windows before park launch or during scheduled 1-2 day service windows. During standard 24/7 operations, human physical access is restricted.
 - **Visual Design:** Exterior lighting is expected to enhance the night cityscape.
-- **Electrical Standards:** All Domus structures connect to the grid via a standard 12V 1.5mm 2Pin AMP Superseal plug connector. Internal charging should use the JUVANTIA Standard Pogo Magnetic 4P or a height-adjustable unit.
+- **Electrical Standards:** One twisted-pair cable brings 48 V power and the park network (Ethernet PoE) into every Domus and plugs into the Juvantia Domus board inside. Every Domus has a Juvantia dock (4-pin magnetic) at one set height, which charges the rover's battery at 12.6 V.
 
 ---
 
@@ -95,8 +95,8 @@ The Juvantia economy is built on absolute transparency, ownership rights, and pr
 - **Domus Shelters:** Physical shelters on licensed sectors functioning as garages, charging stations, or shops. Fabricated by official contributors or submitted pre-assembled.
 - **APU (Asset Passport Unit):** The secure digital passport for a physical asset (Robulus, Domus, Sector). Certifies property ownership, grants rights to vote on operational decisions, select service providers, and receive service rewards in Euros for active participation.
 - **Currency & Neo-Bank UX:** Invisible Web3 experience displayed in Euros (€). All settlements, rentals, and APU payouts use the configured euro token with biometric authorization (Face ID / fingerprint).
-- **Asset Trading & Fractional APUs:** Full APUs or fractional APU shares can be traded on Trade Hub. Pro-rata yield is paid automatically to all APU share holders.
-- **Asset Control Rules:** 51% APU stake or co-owner vote determines operational teleoperation rights. Fractional APU owners retain yield rights regardless.
+- **Asset Trading & Fractional APUs:** Full APUs or fractional APU shares can be traded on Trade Hub. Pro-rata earnings are paid automatically to all APU share holders.
+- **Asset Control Rules:** 51% APU stake or co-owner vote determines operational teleoperation rights. Fractional APU owners retain their right to earnings regardless.
 - **Asset Protection:** Park Charter guarantees inviolability of property. Restriction/reassignment requires Multi-Model Tribunal rulings.
 - **Behavioral Standards:** Technology-first and neutral space. Political, national, or religious agendas are prohibited.
 

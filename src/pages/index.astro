@@ -7,7 +7,35 @@ import PhotoPane from '../components/vitrum/PhotoPane.astro';
 import VideoPane from '../components/vitrum/VideoPane.astro';
 import ImageSwitch from '../components/vitrum/ImageSwitch.astro';
 import SectionHead from '../components/vitrum/SectionHead.astro';
+import Waitlist from '../components/site/Waitlist.astro';
+import { WAITLIST_OPEN } from '../lib/waitlist';
 import '../styles/pages/home.css';
+
+// What exists today and what comes after it, without dates. Change a step here only when it has really happened.
+const STATUS: { state: 'done' | 'building' | 'ahead'; when: string; title: string; text: string }[] = [
+  {
+    state: 'done', when: 'Done', title: 'Field-tested prototypes',
+    text: 'Our prototypes have come through extreme heat and tropical downpours, and the trials go on.<br /><a href="https://live.juvantia.org" target="_blank" rel="noopener noreferrer">Live operation demonstration</a>',
+  },
+  {
+    state: 'building', when: 'In progress', title: 'Partners and grants',
+    text: 'We are bringing together partners and institutional grant funders to build the first district.',
+  },
+  {
+    state: 'ahead', when: 'Next', title: 'The first district',
+    text: '“Old Town”: 40 × 60 m of open ground in Northern Greece, with the first rovers and Domuses, their small garages.',
+  },
+  {
+    state: 'ahead', when: 'Then', title: 'The whole park',
+    text: 'We expand to all 8 hectares and 12 districts, the park described below, and move from Wi-Fi to private 5G.',
+  },
+];
+
+const EARN = [
+  { title: 'Build and sell', text: 'Make rovers and Domuses, and sell them to people who want to drive.' },
+  { title: 'Rent out', text: 'Let others drive your rover or charge at your dock while you are away.' },
+  { title: 'Take jobs', text: 'Deliver, rescue stranded rovers, carry out paid tasks for others.' },
+];
 ---
 
 <MainLayout
@@ -29,7 +57,7 @@ import '../styles/pages/home.css';
         <div class="hero-copy">
           <h1 class="hero-wordmark"><img src="/images/wordmark.svg" alt="JUVANTIA" width="584" height="100" /></h1>
           <div class="hero-text">
-            <p>An open-access physical proving ground built as a city with no permanent human presence and its own economy.</p>
+            <p>An open-access physical proving ground built as a city with its own economy and no permanent human presence.</p>
             <p>Makers, indie teams, universities, and labs deploy teleoperated rovers here for monetization, demos, R&amp;D, or entertainment.</p>
           </div>
         </div>
@@ -47,7 +75,7 @@ import '../styles/pages/home.css';
           items={[
             { label: 'Total area', value: '8', unit: 'Hectares' },
             { label: 'Constant park operations', value: '24/7' },
-            { label: 'Power network', value: '12V', unit: 'Grid' },
+            { label: 'Power network', value: '48V', unit: 'Grid' },
             { label: 'Asset management', value: 'Biometric' },
           ]}
         />
@@ -55,21 +83,36 @@ import '../styles/pages/home.css';
     </div>
   </section>
 
+  <section class="section wrap" id="status">
+    <Plate title="Project status">
+      <ol class="timeline is-status" style={`--steps: ${STATUS.length}`}>
+        {STATUS.map((step) => (
+          <li class:list={['timeline-step', `is-${step.state}`]}>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <p class="timeline-duration is-word">{step.when}</p>
+            <h3 class="timeline-title">{step.title}</h3>
+            <p class="timeline-text" set:html={step.text} />
+          </li>
+        ))}
+      </ol>
+    </Plate>
+  </section>
+
   <section class="section wrap" id="facility" aria-labelledby="facility-title">
     <SectionHead id="facility-title" title="Proving ground facility" />
 
     <div class="plates">
-      <Plate id="location" heading="h3" title="Location" media style="--media: 1.15fr">
-        <span class="vt-plate-label" slot="meta">Southern Europe</span>
+      <Plate id="location" heading="h3" title="Location" media>
+        <span class="vt-plate-label" slot="meta">Northern Greece</span>
         <figure class="plate-media" slot="media" style="--focus: 58% 62%; --ratio: 1768 / 890">
-          <img src="/images/photo_2026-04-17_22-14-15.jpg" alt="Southern Europe Location" loading="lazy" decoding="async" />
+          <img src="/images/photo_2026-04-17_22-14-15.jpg" alt="Map of Europe with the park marked in Northern Greece" loading="lazy" decoding="async" />
         </figure>
-        <p class="plate-text">300+ sunny days per year — optimal for continuous solar R&amp;D, photovoltaic generation, and outdoor robotics. The dry, frost-free Mediterranean climate prevents corrosion and condensation, significantly extending your hardware's operational lifespan and enabling 24/7 all-season trials.</p>
+        <p class="plate-text">300+ sunny days per year — optimal for continuous solar R&amp;D, photovoltaic generation, and outdoor robotics. The climate is warm and dry, which is easy on your hardware. Winters are short, and an occasional frost is not critical: trials run 24/7, all year round.</p>
         <Readout
           class="plate-body-readout"
           items={[
             { label: 'Sunny days', value: '300+' },
-            { label: 'Frost risk', value: 'Zero' },
+            { label: 'Winters', value: 'Short' },
             { label: 'Condensation', value: 'Minimal' },
           ]}
         />
@@ -81,6 +124,7 @@ import '../styles/pages/home.css';
           slot="media"
           ratio="16 / 9"
           images={[
+            { src: '/images/hero-night.jpg', alt: 'The proving ground at night: lit districts of Domuses and the towers of the centre' },
             { src: '/images/11.jpg', alt: 'Proving ground scale visualization showing vast 8-hectare territory' },
             { src: '/images/4855.png', alt: '8 Hectares Proving Ground Scale with engineering infrastructure' },
           ]}
@@ -89,75 +133,61 @@ import '../styles/pages/home.css';
         <Readout
           class="plate-body-readout"
           items={[
-            { label: 'Rubber roads', value: '32', unit: 'Km' },
+            { label: 'Paved roads', value: '8', unit: 'Km' },
             { label: 'Districts', value: '12' },
-            { label: 'Domuses', value: '800+' },
+            { label: 'Wi-Fi coverage', value: '100%' },
           ]}
         />
       </Plate>
 
-      <Plate id="network" heading="h3" title="Unified network" media>
-        <span class="vt-plate-label" slot="meta">Power &amp; energy</span>
+      <Plate id="charging" heading="h3" title="One dock for all" media>
+        <span class="vt-plate-label" slot="meta">Charging</span>
         <ImageSwitch
           slot="media"
           ratio="4 / 3"
           images={[
-            { src: '/images/charging_station2.jpg', alt: 'Industrial-grade magnetic charging station with MagSafe-like connection for rovers' },
-            { src: '/images/charging_station.jpg', alt: 'Distributed 12V power grid infrastructure and Wi-Fi coverage area' },
+            { src: '/images/domus-dock.webp', alt: 'Juvantia dock: an orange funnel with a four-pin magnetic connector inside a graphite frame' },
+            { src: '/images/charging_station2.jpg', alt: 'A rover and a charger on the wall with the same magnetic connector' },
           ]}
         />
-        <p class="plate-text">A distributed 12V electrical grid with integrated magnetic charging stations covering the entire territory. The entire physical backbone is engineered on heavy-duty underground twisted-pair cabling, routed beneath the terrain surface and linking every charging station, distribution node, and infrastructure point across the facility. Standardized charging terminals allow Robulus rovers to snap on automatically with MagSafe-like ease.</p>
+        <p class="plate-text">Every charger in the park is the same Juvantia dock, and every rover is built to fit it. The rover drives into the funnel, the dock moves to meet it, and the magnets close the contact. So any Robulus can charge at any station and in any Domus.</p>
         <Readout
           class="plate-body-readout"
           items={[
-            { label: 'Grid voltage', value: '12V', unit: 'DC' },
-            { label: 'Charging', value: 'Magnetic snap' },
-            { label: 'Night lighting', value: '160+', unit: 'Nodes' },
+            { label: 'Juvantia dock', value: '4-pin', unit: 'Magnetic' },
+            { label: 'Voltage', value: '12.6V', unit: 'DC' },
+            { label: 'Fits', value: 'Every rover' },
           ]}
         />
       </Plate>
 
-      <Plate id="wifi" heading="h3" title="Wi-Fi telemetry grid" media>
-        <span class="vt-plate-label" slot="meta">Telemetry &amp; video link</span>
-        <figure class="plate-media" slot="media" style="--ratio: 1184 / 864">
-          <img src="/images/TP.png" alt="Rover FPV Video Stream and Wi-Fi Control Link" loading="lazy" decoding="async" />
-        </figure>
-        <p class="plate-text">An industrial-grade Wi-Fi mesh network covering the entire 8-hectare facility. High-bandwidth, low-jitter wireless access points transmit live high-definition FPV video streams directly from rover cameras to remote pilots worldwide, while simultaneously receiving sub-millisecond teleoperation and steering control commands without packet drops.</p>
-        <Readout
-          class="plate-body-readout"
-          items={[
-            { label: 'WiFi mesh', value: '48+', unit: 'Nodes' },
-            { label: 'FPV video', value: '1080P', unit: 'Stream' },
-            { label: 'Control link', value: 'Sub-50ms' },
-          ]}
-        />
-      </Plate>
-
-      <Plate id="junctum" heading="h3" title="Junctum network" media style="--media: 1fr">
-        <span class="vt-plate-label" slot="meta">Internal communication</span>
-        <figure class="plate-media is-screen" slot="media">
-          <img src="/images/junctum.gif" alt="Juvantia Robulus Hardware Platform running Junctum Network" width="400" height="304" loading="lazy" decoding="async" />
-        </figure>
-        <p class="plate-text">Inside the facility, teleoperators communicate with each other and with stationary infrastructure — charging docks, smart gates, and sensors — through a proprietary protocol: <strong>JUNCTUM NETWORK</strong>. Rather than generic Bluetooth, Junctum merges our custom core engine process with low-energy BLE transport and an internal real-time event API, enabling seamless coordination between every operator and every fixed device across the terrain.</p>
-      </Plate>
-
-      <Plate id="protection" heading="h3" title="Asset protection" media style="--media: 1fr">
-        <span class="vt-plate-label" slot="meta">Physical &amp; on-chain</span>
-        <figure class="plate-media" slot="media" style="--ratio: 16 / 9; --focus: 50% 60%">
-          <img src="/images/kustodia.gif" alt="Kustodia Security System" width="400" height="225" loading="lazy" decoding="async" />
-          <figcaption class="media-caption">Kustodia · <span class="state-live">Active</span></figcaption>
-        </figure>
-        <div class="plate-points">
-          <div class="point">
-            <h4 class="point-title">Physical perimeter</h4>
-            <p class="point-text">Fully secured site with strict guarantee against manual tampering. No unauthorized physical access — ever.</p>
-          </div>
-          <div class="point">
-            <h4 class="point-title">On-chain ownership</h4>
-            <p class="point-text">Legal ownership anchored in the blockchain. All critical operations secured via biometrics and smart contracts.</p>
-          </div>
+      <Plate id="earn" heading="h3" title="Earn in euros" media>
+        <span class="vt-plate-label" slot="meta">Economics</span>
+        {/* The place for the lead's picture: put an <img> in here, 16:10 and at least 1300 × 820. */}
+        <figure class="plate-media" slot="media" style="--ratio: 16 / 10"></figure>
+        <div class="plate-points is-stacked">
+          {EARN.map((way) => (
+            <div class="point">
+              <h4 class="point-title">{way.title}</h4>
+              <p class="point-text">{way.text}</p>
+            </div>
+          ))}
         </div>
+        <Readout
+          class="plate-body-readout"
+          items={[
+            { label: 'Paid in', value: 'EUR' },
+            { label: 'Paid by', value: 'Smart contract' },
+            { label: 'Paid out', value: 'To your bank' },
+          ]}
+        />
       </Plate>
     </div>
   </section>
+
+  {WAITLIST_OPEN && (
+    <section class="section wrap">
+      <Waitlist />
+    </section>
+  )}
 </MainLayout>

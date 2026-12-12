@@ -1,0 +1,27 @@
+---
+// Where the links in the waitlist's letters lead: #confirm=<key> or #leave=<key>. One click in the letter is enough: the
+// page does what the link asks by itself and answers with one word, as ACCESS GRANTED does in Juvantia Auth.
+import MainLayout from '../layouts/MainLayout.astro';
+import Plate from '../components/vitrum/Plate.astro';
+import { WAITLIST_OPEN, WAITLIST_URL } from '../lib/waitlist';
+import '../styles/vitrum/moment.css';
+
+if (!WAITLIST_OPEN) return Astro.redirect('/');
+---
+
+<MainLayout title="Waitlist — JUVANTIA" description="The waitlist of the JUVANTIA proving ground." moment>
+  <main class="moment" data-waitlist-letter={WAITLIST_URL}>
+    <header class="moment-head">
+      <a href="/" aria-label="Juvantia Home" data-plain><img src="/images/wordmark.svg" alt="" width="128" height="22" /></a>
+    </header>
+    <div class="moment-land"></div>
+    <Plate id="waitlist" heading="h1" title="Waitlist" waits>
+      <p class="moment-word is-waiting" role="status" data-moment-word>Checking</p>
+      <p class="moment-note" data-moment-note="unknown" hidden>This link no longer works. An email that is not confirmed is deleted after 7 days. <a class="text-link" href="/#waitlist">Join again</a></p>
+      <p class="moment-note" data-moment-note="failed" hidden>The server did not answer. Open the link from the letter again in a minute.</p>
+      <noscript><p class="moment-note">This page needs JavaScript to read the link from your letter.</p></noscript>
+    </Plate>
+    <div class="moment-land is-after"></div>
+    <p class="moment-foot">Juvantia Proving Ground</p>
+  </main>
+</MainLayout>

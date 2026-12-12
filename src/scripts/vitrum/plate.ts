@@ -1,5 +1,6 @@
 // Plates: smoked glass in the Civitas silhouette, measured from the title. A plate whose sections are its own tabs
 // raises the open one; SINK & RISE (tabs.ts) moves that tab.
+import { BEAM_LAYERS } from './beam';
 import { createEdge, updateEdge } from './edge';
 import { offsetWithin, panelPath, TAB_AFTER_TITLE, type TabShape } from './geometry';
 
@@ -42,6 +43,12 @@ export const mountPlate = (plate: HTMLElement): (() => void) => {
   const frame = createEdge('vt-plate-frame', [{ width: 0.8, normalized: true }]);
   stage.prepend(glow);
   stage.append(frame);
+  // Only a plate that waits for an answer has them: the running beam, and the flash that ends it.
+  const lights = plate.dataset.waits === undefined ? [] : [
+    createEdge('vt-plate-flash', [{ width: 2.2, color: '#00ff88', opacity: 0.85 }, { width: 0.9, color: '#e6fff1' }]),
+    createEdge('vt-plate-beam', BEAM_LAYERS),
+  ];
+  stage.append(...lights);
 
   const state: PlateState = { layout: () => {}, shape: null };
   let drawn = '';
@@ -69,6 +76,7 @@ export const mountPlate = (plate: HTMLElement): (() => void) => {
     const d = panelPath(width, height, tab, foot, 0.5);
     updateEdge(glow, width, height, d, 1);
     updateEdge(frame, width, height, d, 0.55);
+    lights.forEach((light) => updateEdge(light, width, height, d, 1));
   };
 
   plates.set(plate, state);

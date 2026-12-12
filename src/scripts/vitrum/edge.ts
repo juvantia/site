@@ -14,6 +14,7 @@ export interface EdgeLayer {
   color?: string;
   opacity?: number;
   normalized?: boolean;
+  dash?: string;
 }
 
 interface EdgeParts {
@@ -43,6 +44,7 @@ export const createEdge = (className: string, layers: EdgeLayer[]): SVGSVGElemen
     path.setAttribute('stroke', layer.color ?? `url(#${gradient.id})`);
     if (layer.normalized) path.setAttribute('pathLength', '1');
     if (layer.opacity) path.setAttribute('stroke-opacity', String(layer.opacity));
+    if (layer.dash) path.setAttribute('stroke-dasharray', layer.dash);
     svg.append(path);
     return path;
   });

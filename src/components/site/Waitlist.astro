@@ -1,0 +1,31 @@
+---
+// The waitlist: one email, one purpose. No cookie, no third party, no box to tick: sending this form is the consent,
+// and the letter that follows confirms the address belongs to the person (double opt-in).
+import Plate from '../vitrum/Plate.astro';
+import DeckKey from '../vitrum/DeckKey.astro';
+import { WAITLIST_URL } from '../../lib/waitlist';
+---
+
+<Plate id="waitlist" heading="h2" title="Waitlist">
+  <div class="waitlist" data-waitlist={WAITLIST_URL}>
+    <div class="waitlist-copy">
+      <p class="waitlist-lead">Get the major updates from JUVANTIA.</p>
+      <p class="plate-text">Whether you want to drive a rover or put up a Domus and earn there, we write only about big events: the first rovers open to everyone, the first district, the opening of the park. No small news, no regular newsletter.</p>
+    </div>
+    <div>
+      <form class="waitlist-form" novalidate data-waitlist-form>
+        <div class="waitlist-row">
+          <input class="vt-field" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required placeholder="Your email" aria-label="Your email" aria-describedby="waitlist-say waitlist-note" />
+          <DeckKey title="Join" submit />
+        </div>
+        <div class="waitlist-trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
+        <p class="waitlist-say" id="waitlist-say" role="alert" data-waitlist-say hidden></p>
+        <p class="waitlist-note" id="waitlist-note">We keep your email for this list only, and you can leave it with one click. <a class="text-link" href="/legal#privacy">Privacy Policy</a></p>
+      </form>
+      <div class="waitlist-done" tabindex="-1" data-waitlist-done hidden>
+        <p class="waitlist-lead">Check your inbox.</p>
+        <p class="plate-text">A letter is on its way to <strong data-waitlist-email></strong>. Confirm your email there, and you are on the list.</p>
+      </div>
+    </div>
+  </div>
+</Plate>

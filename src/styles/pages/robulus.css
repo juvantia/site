@@ -1,19 +1,70 @@
-/* ---------- Robulus: the rover in its photo, then its three paths as the tabs of one plate ---------- */
+/* ---------- Robulus: the rover in its photo, then the two ways to own one as the tabs of one plate ---------- */
 .robulus-head {
   grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
 }
 
-/* BUY IN PARK: the chassis, the body shell and the hardware stand side by side, tops aligned. */
-.build-parts {
-  align-items: start;
+/* BUY & DRIVE: the line-up. Every bay is a square photo with its state under it, and nothing presses it.
+   The rovers are examples, so none carries a name. */
+.fleet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 20px;
+  padding: 0;
+  list-style: none;
 }
 
-.build-parts .point {
-  gap: 14px;
+.fleet-bay {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
 }
 
-.plate-panel .plate-split > .tile {
-  align-self: start;
+.fleet .tile {
+  background: #050708;
+}
+
+.fleet-state {
+  overflow: hidden;
+  font: 600 11px/16px var(--vt-grotesk);
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  color: var(--vt-ink-2);
+}
+
+/* The line-up has no last row: more rovers stand in the dark behind it, turned the other way, and fade into the plate. */
+.fleet-bay.is-beyond .tile {
+  aspect-ratio: 1 / 0.74;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 12%, transparent 94%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 12%, transparent 94%);
+}
+
+.fleet-bay.is-beyond img {
+  object-position: 50% 30%;
+  transform: scaleX(-1);
+}
+
+/* BUILD & SHIP: the board lies on the glass itself, without a frame. */
+.build-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.board {
+  align-self: center;
+  min-width: 0;
+}
+
+.board img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.55));
 }
 
 @media (max-width: 900px) {
@@ -28,7 +79,25 @@
   }
 
   .robulus-head .page-photo {
-    --ratio: 1 / 1 !important;
-    width: min(100%, 340px);
+    --ratio: 4 / 3 !important;
+  }
+
+  /* Two bays in a row; the odd last one stays out. */
+  .fleet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+
+  .fleet-bay {
+    gap: 10px;
+  }
+
+  .fleet-state {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .fleet-bay.is-beyond:last-child {
+    display: none;
   }
 }

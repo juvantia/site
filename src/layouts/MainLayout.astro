@@ -1,4 +1,5 @@
 ---
+import '../styles/vitrum/fonts.css';
 import '../styles/vitrum/tokens.css';
 import '../styles/vitrum/world.css';
 import '../styles/vitrum/layout.css';
@@ -9,6 +10,8 @@ import '../styles/vitrum/plate.css';
 import '../styles/vitrum/page.css';
 import '../styles/vitrum/tabs.css';
 import '../styles/vitrum/content.css';
+import '../styles/vitrum/timeline.css';
+import '../styles/vitrum/form.css';
 import '../styles/vitrum/footer.css';
 import '../styles/vitrum/phone-dock.css';
 import '../styles/vitrum/motion.css';
@@ -23,12 +26,15 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  // A moment holds one plate in the middle: no header, docks or footer, and no place in a search.
+  moment?: boolean;
 }
 
 const {
   title,
   description = 'A free-to-enter, open-access physical proving ground for teleoperated rovers. Built for commercial R&D, university laboratories, and competitive entertainment.',
   ogImage = 'https://juvantia.org/images/hero.jpg',
+  moment = false,
 } = Astro.props;
 
 const pathname = currentPath(Astro.url);
@@ -42,7 +48,7 @@ const pathname = currentPath(Astro.url);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={moment ? 'noindex' : 'index, follow'} />
     <link rel="canonical" href={`https://juvantia.org${pathname === '/' ? '' : pathname}`} />
     <link rel="alternate" type="text/markdown" title="LLM-friendly version" href="/llms.txt" />
 
@@ -68,9 +74,8 @@ const pathname = currentPath(Astro.url);
     <meta name="twitter:image" content={ogImage} />
 
     <!-- Fonts: Barlow Condensed shown, Space Grotesk pressed and read; the wordmark is an SVG and needs no font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Theme color -->
     <meta name="theme-color" content="#040908" />
@@ -86,19 +91,25 @@ const pathname = currentPath(Astro.url);
       <div class="vt-raster"></div>
     </div>
 
-    <TopDock pathname={pathname} />
+    {moment ? (
+      <div class="site" id="top"><slot /></div>
+    ) : (
+      <>
+        <TopDock pathname={pathname} />
 
-    <div class="site" id="top">
-      <slot name="stage">
-        <div class="gutter"><SiteHeader pathname={pathname} /></div>
-      </slot>
-      <main class="site-main gutter">
-        <slot />
-      </main>
-      <SiteFooter pathname={pathname} />
-    </div>
+        <div class="site" id="top">
+          <slot name="stage">
+            <div class="gutter"><SiteHeader pathname={pathname} /></div>
+          </slot>
+          <main class="site-main gutter">
+            <slot />
+          </main>
+          <SiteFooter pathname={pathname} />
+        </div>
 
-    <PhoneDock pathname={pathname} />
+        <PhoneDock pathname={pathname} />
+      </>
+    )}
 
     <script>
       import '../scripts/site';
