@@ -5,14 +5,15 @@ import Plate from '../components/vitrum/Plate.astro';
 import SectionHead from '../components/vitrum/SectionHead.astro';
 import '../styles/pages/domus.css';
 
-type Phase = 'window' | 'live';
+// Open: people may come in and install a Domus. Closed: the rovers run and nobody may.
+type Phase = 'open' | 'closed';
 
 const STEPS: { title: string; description: string; duration: string; phase: Phase; label: string }[] = [
-  { title: 'Park infrastructure installation', description: 'Build and install your Domus yourself in the park before the official launch.', duration: '3–6 months', phase: 'window', label: 'Installation window' },
-  { title: '24/7 park operations', description: 'Park is fully operational. Human access restricted.', duration: '1–2 months', phase: 'live', label: 'Operations live' },
-  { title: 'Park maintenance', description: 'Scheduled time for installation and maintenance of your Domuses.', duration: '1–2 days', phase: 'window', label: 'Service window' },
-  { title: '24/7 park operations', description: 'Park is fully operational. Human access restricted.', duration: '1–2 months', phase: 'live', label: 'Operations live' },
-  { title: 'Park maintenance', description: 'Scheduled time for installation and maintenance of your Domuses.', duration: '1–2 days', phase: 'window', label: 'Service window' },
+  { title: 'Park infrastructure installation', description: 'Build and install your Domus yourself in the park before the official launch.', duration: '3–6 months', phase: 'open', label: 'Installation window' },
+  { title: '24/7 park operations', description: 'Park is fully operational. Human access restricted.', duration: '1–2 months', phase: 'closed', label: 'Operations live' },
+  { title: 'Park maintenance', description: 'Scheduled time for installation and maintenance of your Domuses.', duration: '1–2 days', phase: 'open', label: 'Service window' },
+  { title: '24/7 park operations', description: 'Park is fully operational. Human access restricted.', duration: '1–2 months', phase: 'closed', label: 'Operations live' },
+  { title: 'Park maintenance', description: 'Scheduled time for installation and maintenance of your Domuses.', duration: '1–2 days', phase: 'open', label: 'Service window' },
 ];
 ---
 
@@ -75,8 +76,8 @@ const STEPS: { title: string; description: string; duration: string; phase: Phas
           ))}
         </ol>
         <ul class="timeline-legend">
-          <li class="is-window">Installation window — manual setup allowed</li>
-          <li class="is-live">24/7 operations — access restricted</li>
+          <li class="is-open">Installation window — manual setup allowed</li>
+          <li class="is-closed">24/7 operations — access restricted</li>
         </ul>
       </Plate>
 

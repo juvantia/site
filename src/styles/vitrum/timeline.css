@@ -1,5 +1,5 @@
 /* ---------- A rail with a mark per step: the Domus installation timeline and the project's status ----------
-   What lives is green, the rest white. The number of steps comes from --steps. */
+   Green is what may be done or is done, red is when a Domus may not be installed. The number of steps comes from --steps. */
 .timeline {
   position: relative;
   display: grid;
@@ -39,10 +39,16 @@
   background: #050a09;
 }
 
-.timeline-step:is(.is-live, .is-done) .timeline-node {
+.timeline-step:is(.is-open, .is-done) .timeline-node {
   border-color: var(--vt-green);
   background: var(--vt-green);
   box-shadow: 0 0 10px rgba(0, 255, 136, 0.65), 0 0 22px rgba(0, 255, 136, 0.25);
+}
+
+.timeline-step.is-closed .timeline-node {
+  border-color: var(--vt-red);
+  background: var(--vt-red);
+  box-shadow: 0 0 10px rgba(255, 71, 87, 0.65), 0 0 22px rgba(255, 71, 87, 0.25);
 }
 
 .timeline-duration {
@@ -62,8 +68,12 @@
   color: var(--vt-white);
 }
 
-.timeline-step.is-live .timeline-phase {
+.timeline-step.is-open .timeline-phase {
   color: var(--vt-green);
+}
+
+.timeline-step.is-closed .timeline-phase {
+  color: var(--vt-red);
 }
 
 .timeline-title {
@@ -168,14 +178,17 @@
   width: 9px;
   height: 9px;
   box-sizing: border-box;
-  border: 1.5px solid var(--vt-white);
   border-radius: 50%;
 }
 
-.timeline-legend .is-live::before {
-  border-color: var(--vt-green);
+.timeline-legend .is-open::before {
   background: var(--vt-green);
   box-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+}
+
+.timeline-legend .is-closed::before {
+  background: var(--vt-red);
+  box-shadow: 0 0 8px rgba(255, 71, 87, 0.6);
 }
 
 /* Below 900 px the rail stands upright: the marks on the left, each step beside its mark. */

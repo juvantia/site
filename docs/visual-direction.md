@@ -54,8 +54,8 @@ Internal design record for the public site. It captures the goal, how Neon Vitru
 
 - **Neon is light only:** rims, glows, icons, live marks. Titles and values are white, and text uses the white tiers.
 - **Cyan is the way:** links (never underlined), chevrons, ↗.
-- **Green is life:** OPERATIONS LIVE on the Domus timeline.
-- **Red only for alarm, and the site has none.** The old yellow and red paths, the red Colosseum, the red passkey card and the red 404 are gone: a path is named by its words, and the installation and service windows are white.
+- **Green is life, and it is leave to act:** on the Domus timeline the installation and service windows are green, what is done on PROJECT STATUS is green.
+- **Red only for alarm and for "not now".** The one place is OPERATIONS LIVE on the Domus timeline: nobody may come in and install a Domus then. It used to be green, which read as the time to install (the lead, 2026-12-13). The old yellow and red paths, the red Colosseum, the red passkey card and the red 404 are gone: a path is named by its words.
 
 ## 4. The shell
 
