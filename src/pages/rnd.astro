@@ -2,9 +2,37 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHead from '../components/vitrum/PageHead.astro';
 import Plate from '../components/vitrum/Plate.astro';
+import Readout from '../components/vitrum/Readout.astro';
 import SectionHead from '../components/vitrum/SectionHead.astro';
 import TabsPlate from '../components/vitrum/TabsPlate.astro';
 import TabPanel from '../components/vitrum/TabPanel.astro';
+import '../styles/pages/rnd.css';
+
+const FOUNDATION = [
+  {
+    title: 'ESP32 park MCU layer',
+    text: 'Every rover runs an always-online ESP32 for drive control, park identity, telemetry, safety, and watchdog recovery. From there, you choose how to handle video: use our official ESP32-P4 standard board for turnkey onboard cameras, or stream video from your own Linux stack and use any ESP32 with USB passthrough.',
+  },
+  {
+    title: 'Bring your own compute',
+    text: 'Keep your ROS 2 stacks and autonomy algorithms. Place an NVIDIA Jetson, Raspberry Pi, LiDAR, depth cameras, or custom actuators behind the ESP32—ideally power-gated by the MCU so Linux draws zero standby power between runs.',
+  },
+  {
+    title: '12.6V charging & USB internet',
+    text: 'Every dock is wired to the park’s Ethernet network and couples via 4 magnetic pins: two for 12.6V CC/CV smart charging (3S Li-ion) and two for USB data—giving you direct wired internet access to your parked rover for remote SSH, code deploys, and heavy log downloads.',
+  },
+  {
+    title: 'Open mechanics & bespoke builds',
+    text: 'Drivetrain and chassis layout are fully open within the baseline weight limit (~6 kg) and 4-pin dock geometry. For non-standard research platforms or unique industrial form factors, we are open to bespoke integration.',
+  },
+];
+
+const FOUNDATION_READOUT = [
+  { label: 'Park MCU', value: 'ESP32', unit: 'P4 standard' },
+  { label: 'Max weight', value: '~6', unit: 'kg' },
+  { label: 'Charging', value: '12.6V', unit: 'CC/CV' },
+  { label: 'Docked access', value: 'Internet', unit: 'via USB' },
+];
 
 const TRACKS = [
   {
@@ -47,20 +75,50 @@ const TRACKS = [
 
   <div class="page-section wrap">
     <Plate id="foundation" title="The hardware foundation">
-      <div class="plate-points is-three is-ruled">
-        <div class="point">
-          <h3 class="point-title">ESP32-P4 architecture</h3>
-          <p class="point-text">The official Juvantia Robulus Platform board is built on the ESP32-P4 chip, providing vehicle control, telemetry streaming, and park mesh networking out of the box.</p>
-        </div>
-        <div class="point">
-          <h3 class="point-title">Bring your own compute</h3>
-          <p class="point-text">Keep your ROS2 stacks and autonomy algorithms. Connect your own Nvidia Jetson, Raspberry Pi, LiDAR, or neural accelerators directly to the P4 vehicle bridge.</p>
-        </div>
-        <div class="point">
-          <h3 class="point-title">Bespoke designs</h3>
-          <p class="point-text">Deploy on our reference carrier board or integrate your own hardware. For proprietary research or unique industrial form factors, we are open to discussing bespoke solutions.</p>
-        </div>
+      <span class="vt-plate-label" slot="meta">Architecture</span>
+
+      <figure class="arch-diagram" data-diagram>
+        <button
+          class="arch-trigger"
+          type="button"
+          data-diagram-open
+          aria-label="Open hardware foundation schematic to pan and inspect"
+        >
+          <img
+            src="/images/hardware-foundation.svg"
+            alt="Three-layer hardware topology: Ethernet-connected Juvantia Dock delivering 12.6V CC/CV charging (2 pins) and USB internet (2 pins) across a 4-pin magnetic contact to the ESP32 Park MCU, which supervises and bridges USB internet to an optional ROS 2 companion computer"
+            width="1160"
+            height="276"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="arch-hint" aria-hidden="true">Tap to view &amp; swipe</span>
+        </button>
+
+        <dialog class="arch-viewer" data-diagram-dialog aria-label="Hardware foundation schematic">
+          <div class="arch-viewer-track" data-diagram-track>
+            <img
+              src="/images/hardware-foundation.svg"
+              alt="Hardware foundation schematic"
+              width="1160"
+              height="276"
+              decoding="async"
+            />
+          </div>
+          <p class="arch-viewer-note">Swipe sideways · Tap outside to close</p>
+        </dialog>
+      </figure>
+
+      <div class="plate-points is-four is-ruled">
+        {FOUNDATION.map((point) => (
+          <div class="point">
+            <h3 class="point-title">{point.title}</h3>
+            <p class="point-text">{point.text}</p>
+          </div>
+        ))}
       </div>
+
+      <Readout class="plate-body-readout foundation-readout" items={FOUNDATION_READOUT} />
     </Plate>
   </div>
 
@@ -84,6 +142,15 @@ const TRACKS = [
               </div>
             ))}
           </div>
+          {track.id === 'academia' && (
+            <div class="academia-grant">
+              <p class="point-eyebrow">Academic land grant</p>
+              <h4 class="point-title is-large">Free sectors for universities &amp; research labs</h4>
+              <p class="point-text">
+                We grant <strong>Sectors</strong>—licensed land parcels in JUVANTIA and the park’s single most valuable market asset—<strong>free of charge</strong> to universities and research laboratories for their own Domus bases and long-term field trials. Granted academic sectors are non-transferable: <strong>they cannot be sold</strong> on the market, only <strong>returned to JUVANTIA</strong> when no longer needed.
+              </p>
+            </div>
+          )}
         </TabPanel>
       ))}
     </TabsPlate>
