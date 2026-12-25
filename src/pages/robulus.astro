@@ -1,10 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHead from '../components/vitrum/PageHead.astro';
+import RobulusView from '../components/site/RobulusView.astro';
 import SectionHead from '../components/vitrum/SectionHead.astro';
 import TabsPlate from '../components/vitrum/TabsPlate.astro';
 import TabPanel from '../components/vitrum/TabPanel.astro';
 import '../styles/pages/robulus.css';
+import '../styles/pages/look-view.css';
 
 // The line-up shows examples, never a catalogue: four prototypes without names, two rovers still being built, and more
 // behind them that fade away, because the choice has no end.
@@ -23,8 +25,9 @@ const BEYOND = ['/images/robulus-concept-2.webp', '/images/robulus-concept-3.web
   description="Robulus is a teleoperated rover in the JUVANTIA park. Buy a ready-made one from home and drive it at once, or build your own on the Juvantia PCB and ship it to the park."
   ogImage="https://juvantia.org/images/ROBULUS.png?v=20261212"
 >
-  <PageHead title="Robulus" class="robulus-head" photo={{ src: '/images/robulus-blueprint.webp', alt: 'Robulus', width: 1448, height: 1086 }}>
+  <PageHead title="Robulus">
     <p>Buy or build your teleoperated rover</p>
+    <RobulusView slot="view" />
   </PageHead>
 
   <section class="page-section wrap" aria-labelledby="paths-title">

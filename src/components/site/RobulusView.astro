@@ -1,0 +1,23 @@
+---
+// The Robulus of its page: the LS-03, its parts and what they are for.
+import LookView from './LookView.astro';
+
+const PARTS = [
+  { id: 'camera', name: 'Camera', text: 'The picture you drive by.' },
+  { id: 'headlights', name: 'Headlights', text: 'White light for driving at night.' },
+  { id: 'lights', name: 'Lights', text: 'JUVANTIA does not stop at night. Every rover carries its own light, all round.' },
+  { id: 'dock', name: 'Dock nose', text: 'Drive it into any Juvantia dock and it charges. The wedge finds the middle even when you come in off-centre.' },
+  { id: 'phalera', name: 'Phalera', text: 'The seal that shows whose rover it is.' },
+  { id: 'tracks', name: 'Tracks', text: 'Made for soil and gravel.' },
+  { id: 'inside', name: 'Inside', text: 'The Juvantia PCB runs the camera, the motors and the lights. Nine 18650 cells power it.' },
+];
+---
+
+<LookView
+  subject="robulus"
+  name="Robulus"
+  still={{ src: '/images/robulus-ls03.webp?v=20261225b', alt: 'A Robulus: a black and lime rover on rubber tracks, a camera and two headlights in front' }}
+  whole="A basic Robulus does one thing: you drive it and see what it sees."
+  parts={PARTS}
+  film={{ part: 'camera', id: 'DIofkfo2aco', title: 'Driving a Robulus over the internet' }}
+/>

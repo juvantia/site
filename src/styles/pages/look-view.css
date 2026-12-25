@@ -1,0 +1,470 @@
+/* ---------- The Robulus or the Domus on its page and the viewer that shows it part by part ---------- */
+.page-head.has-view {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
+}
+
+.look-view {
+  min-width: 0;
+  animation: vt-photo-in 1000ms 260ms var(--vt-ease-enter) backwards;
+}
+
+/* The thing stands on the land itself, without a pane: the window is a button only for the hand. */
+.look-window {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.is-live .look-window {
+  cursor: pointer;
+}
+
+.look-window:focus-visible {
+  outline: 1px solid rgba(0, 212, 255, 0.55);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.look-still,
+.look-window .look-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 500ms ease;
+}
+
+/* The light on the ground thins out before the window ends, so the window has no edges. */
+.look-window .look-canvas,
+.look-still {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.look-window .look-canvas {
+  opacity: 0;
+}
+
+.is-drawn .look-window .look-canvas {
+  opacity: 1;
+}
+
+.is-drawn .look-still {
+  opacity: 0;
+}
+
+.look-cue {
+  position: absolute;
+  z-index: 1;
+  bottom: 3%;
+  left: 50%;
+  visibility: hidden;
+  background: rgba(4, 9, 8, 0.5);
+  transform: translateX(-50%);
+}
+
+.is-live .look-cue {
+  visibility: visible;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .look-window:hover .look-cue {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(20, 30, 28, 0.6);
+  }
+}
+
+.look-window:active .look-cue {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- The viewer: the page steps aside, its land stays ---------- */
+.is-looking {
+  overflow: hidden;
+}
+
+.look-room {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--vt-world);
+  color: var(--vt-ink);
+  transition: opacity 200ms ease;
+}
+
+.look-room[open] {
+  animation: vt-fade 320ms ease-out;
+}
+
+.look-room.is-leaving {
+  opacity: 0;
+}
+
+.look-room::backdrop {
+  background: none;
+}
+
+.look-room:focus {
+  outline: none;
+}
+
+.look-land {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.62;
+  transition: opacity 900ms ease;
+}
+
+/* Night falls on the land too. */
+.look-room[data-part="lights"] .look-land {
+  opacity: 0.16;
+}
+
+.look-room[data-part="lights"] .look-light {
+  opacity: 0.12;
+}
+
+.look-light {
+  transition: opacity 900ms ease;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 60% at 0% 0%, rgba(0, 255, 136, 0.13), transparent 72%),
+    radial-gradient(70% 60% at 100% 100%, rgba(0, 212, 255, 0.12), transparent 72%),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.026) 0 1px, transparent 1px 4px);
+}
+
+.look-stage,
+.look-stage .look-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.look-stage .look-canvas {
+  cursor: grab;
+  touch-action: none;
+}
+
+.look-stage .look-canvas.is-held {
+  cursor: grabbing;
+}
+
+.look-back {
+  position: absolute;
+  z-index: 3;
+  top: calc(env(safe-area-inset-top, 0px) + 28px);
+  left: max(var(--gutter-l), calc(50% - var(--site-max) / 2));
+}
+
+/* The words on the left, the parts along the foot; both let the hand through to the picture. */
+.look-foot {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The words and the parts stay legible over the tracks. */
+.look-foot::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 150px;
+  background: linear-gradient(0deg, rgba(4, 9, 8, 0.86), rgba(4, 9, 8, 0.5) 45%, transparent);
+}
+
+.look-copy {
+  position: absolute;
+  top: 50%;
+  left: max(var(--gutter-l), calc(50% - var(--site-max) / 2));
+  width: min(420px, 34vw);
+  transform: translateY(-50%);
+}
+
+.look-text:not([hidden]) {
+  animation: vt-rise 460ms 120ms var(--vt-ease-out) backwards;
+}
+
+.look-name {
+  font: 700 clamp(40px, 4.4vw, 64px)/0.96 var(--vt-barlow);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--vt-white);
+  text-shadow: 0 2px 24px rgba(4, 9, 8, 0.85);
+}
+
+.look-words {
+  max-width: 360px;
+  margin-top: 18px;
+  font: 500 17px/1.65 var(--vt-grotesk);
+  color: #f0f5f2;
+  text-wrap: pretty;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.look-video {
+  position: relative;
+  margin-top: 26px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: #050708;
+  pointer-events: auto;
+}
+
+.look-video iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 14px;
+}
+
+.look-tabs {
+  position: absolute;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+  left: 0;
+  display: flex;
+  justify-content: safe center;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.look-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* A part is a tab: the open one is lit from below. */
+.look-tab {
+  position: relative;
+  flex: none;
+  margin: 0;
+  padding: 17px 16px;
+  border: 0;
+  background: none;
+  font: 600 12px/1 var(--vt-grotesk);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(238, 245, 242, 0.66);
+  text-shadow: 0 1px 10px rgba(4, 9, 8, 0.8);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 240ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.look-tab[aria-pressed="true"] {
+  color: var(--vt-white);
+}
+
+.look-tab::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  bottom: 2px;
+  left: 8px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--vt-green) 30%, var(--vt-cyan) 70%, transparent);
+  filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.6));
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: opacity 240ms ease, transform 340ms var(--vt-ease-out);
+}
+
+.look-tab[aria-pressed="true"]::after {
+  opacity: 1;
+  transform: none;
+}
+
+.look-tab:focus-visible {
+  outline: 1px solid rgba(0, 212, 255, 0.55);
+  outline-offset: -6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .look-tab:hover {
+    color: var(--vt-white);
+  }
+}
+
+/* A mark sits on its part; its name stands beside it while the whole is in view. */
+.look-marks {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.look-mark {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 2.6px, rgba(4, 9, 8, 0.42) 3.4px);
+  box-shadow: 0 0 10px rgba(4, 9, 8, 0.7);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.look-mark::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+
+.look-mark.is-seen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The part in view needs no mark over it. */
+.look-mark.is-on {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* In the dark only its own lights are to be seen. */
+.look-room[data-part="lights"] .look-mark {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.look-mark span {
+  position: absolute;
+  top: 50%;
+  left: 25px;
+  padding: 7px 10px 6px;
+  border-radius: 3px;
+  background: rgba(4, 9, 8, 0.62);
+  font: 600 10.5px/1 var(--vt-grotesk);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.86);
+  transform: translateY(-50%);
+  transition: opacity 200ms ease;
+}
+
+.look-mark.is-left span {
+  right: 25px;
+  left: auto;
+}
+
+.look-room:not([data-part="whole"]) .look-mark:not(:hover) span {
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .page-head.has-view {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  }
+
+  /* The words go under the picture, over the parts. */
+  .look-foot {
+    inset: auto 0 0;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  }
+
+  .look-foot::before {
+    height: 100%;
+    background: linear-gradient(0deg, rgba(4, 9, 8, 0.9), rgba(4, 9, 8, 0.62) 72%, transparent);
+  }
+
+  .look-copy {
+    position: relative;
+    inset: auto;
+    width: auto;
+    padding: 0 var(--gutter-r) 6px var(--gutter-l);
+    transform: none;
+  }
+
+  .look-name {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .look-words {
+    max-width: 46ch;
+    margin-top: 10px;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  .look-video {
+    max-width: 520px;
+    margin-top: 16px;
+  }
+
+  .look-tabs {
+    position: relative;
+    bottom: auto;
+    justify-content: flex-start;
+    gap: 2px;
+    padding-inline: calc(var(--gutter-l) - 12px);
+  }
+
+  .look-tab {
+    padding-inline: 12px;
+  }
+
+  .look-back {
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+  }
+
+  .look-mark span {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-head.has-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .look-view,
+  .look-room[open],
+  .look-text:not([hidden]) {
+    animation: none;
+  }
+
+  .look-room,
+  .look-still,
+  .look-window .look-canvas {
+    transition: none;
+  }
+}

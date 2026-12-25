@@ -1,0 +1,22 @@
+---
+// The Domus of its page: VG DOMUS v3 with the rover at home, its parts and what they are for.
+import LookView from './LookView.astro';
+
+const PARTS = [
+  { id: 'entrance', name: 'Entrance', text: 'There is no door to open. The light round the entrance is green while your Robulus is at home and cyan while it is out.' },
+  { id: 'dock', name: 'Dock', text: 'The Juvantia dock hangs on the back wall. Drive in until the nose meets it, and your Robulus charges.' },
+  { id: 'power', name: 'Power', text: 'One cable brings 48 V and the park network. The Juvantia Domus board charges the rover and runs the lights.' },
+  { id: 'window', name: 'Window', text: 'Smoked acrylic. From the street you can see who is at home.' },
+  { id: 'lights', name: 'Lights', text: 'Light belongs to the city. The entrance, the number and the window of every Domus shine all night.' },
+  { id: 'address', name: 'Address', text: 'Every Domus has its own: a street and a number, engraved in clear acrylic.' },
+  { id: 'build', name: 'Build', text: 'Flat sheets of Formex and acrylic, cut to size and glued together. 3D-printed corners hold the joints.' },
+];
+---
+
+<LookView
+  subject="domus"
+  name="Domus"
+  still={{ src: '/images/domus-vg.webp?v=20261225', alt: 'A Domus: a white and black house for a rover with an open entrance lit in green, a side window and a glass address sign' }}
+  whole="The house of your Robulus, on your own sector. This one is a garage with a dock. Yours can also be a workshop, a shop or a club."
+  parts={PARTS}
+/>

@@ -12,6 +12,7 @@ import { mountDownloadMenu } from './vitrum/download-menu';
 import { mountWaitlist } from './vitrum/waitlist';
 import { mountWaitlistLetter } from './vitrum/waitlist-letter';
 import { mountDiagram } from './vitrum/diagram';
+import { mountLookView } from './look/view';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const cleanups: (() => void)[] = [];
@@ -38,6 +39,7 @@ const start = () => {
   each('[data-waitlist]', mountWaitlist);
   each('[data-waitlist-letter]', mountWaitlistLetter);
   each('[data-diagram]', mountDiagram);
+  each('[data-look-view]', (view) => mountLookView(view, reduced));
   each('[data-mail]', (button) => {
     button.addEventListener('click', writeMail);
     return () => button.removeEventListener('click', writeMail);

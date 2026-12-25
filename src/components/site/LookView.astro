@@ -1,0 +1,60 @@
+---
+// The thing a page is about, on the land of that page: a still picture first, the turning model over it once it has come, and
+// the whole window opens a viewer where every part can be looked at (src/scripts/look/view.ts).
+import Icon from '../vitrum/Icon.astro';
+
+interface Part {
+  id: string;
+  name: string;
+  text: string;
+}
+
+interface Props {
+  // Which model: a folder of src/scripts.
+  subject: 'robulus' | 'domus';
+  name: string;
+  still: { src: string; alt: string };
+  // Before any part is chosen.
+  whole: string;
+  parts: Part[];
+  // A film that belongs to one of the parts.
+  film?: { part: string; id: string; title: string };
+}
+
+const { subject, name, still, whole, parts, film } = Astro.props;
+---
+
+<div class="look-view" data-look-view={subject} data-look-label={`Look inside the ${name}`}>
+  <button type="button" class="look-window" data-look-open disabled>
+    <img class="look-still" src={still.src} alt={still.alt} width="1200" height="960" decoding="async" fetchpriority="high" />
+    <span class="look-cue vt-flat">Look inside<Icon name="expand" /></span>
+  </button>
+
+  <dialog class="look-room" data-look-room tabindex="-1" aria-label={`${name}, part by part`}>
+    <canvas class="look-land" data-look-land aria-hidden="true"></canvas>
+    <div class="look-light" aria-hidden="true"></div>
+    <div class="look-stage" data-look-stage></div>
+    <div class="look-marks">
+      {parts.map((part) => (
+        <button type="button" class="look-mark" data-look-mark={part.id} tabindex="-1" aria-hidden="true"><span>{part.name}</span></button>
+      ))}
+    </div>
+    <div class="look-foot" data-look-foot>
+      <div class="look-copy" aria-live="polite">
+        {[{ id: 'whole', name, text: whole }, ...parts].map((part) => (
+          <div class="look-text" data-look-text={part.id} hidden={part.id !== 'whole'}>
+            <h2 class="look-name">{part.name}</h2>
+            <p class="look-words">{part.text}</p>
+            {film?.part === part.id && <div class="look-video" data-look-video data-part={film.part} data-video={film.id} data-title={film.title}></div>}
+          </div>
+        ))}
+      </div>
+      <div class="look-tabs" data-look-tabs role="group" aria-label={`Parts of the ${name}`}>
+        {parts.map((part) => (
+          <button type="button" class="look-tab" data-look-tab={part.id} aria-pressed="false">{part.name}</button>
+        ))}
+      </div>
+    </div>
+    <button type="button" class="vt-flat flat--icon look-back" data-look-back aria-label="Back to the page"><Icon name="chevron-left" /></button>
+  </dialog>
+</div>

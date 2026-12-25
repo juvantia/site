@@ -1,6 +1,0 @@
-/* The blueprint's dimension lines run to its edges: the whole sheet is shown, on phones too. */
-@media (max-width: 760px) {
-  .domus-head .page-photo {
-    --ratio: 4 / 3 !important;
-  }
-}

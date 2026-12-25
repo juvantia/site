@@ -1,9 +1,10 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHead from '../components/vitrum/PageHead.astro';
+import DomusView from '../components/site/DomusView.astro';
 import Plate from '../components/vitrum/Plate.astro';
 import SectionHead from '../components/vitrum/SectionHead.astro';
-import '../styles/pages/domus.css';
+import '../styles/pages/look-view.css';
 
 // Open: people may come in and install a Domus. Closed: the rovers run and nobody may.
 type Phase = 'open' | 'closed';
@@ -22,8 +23,9 @@ const STEPS: { title: string; description: string; duration: string; phase: Phas
   description="A Domus is your private shelter sector inside the JUVANTIA park. Store and charge your Robulus, mount solar panels, and build your operational base."
   ogImage="https://juvantia.org/images/DOMUS1.png?v=20261212"
 >
-  <PageHead class="domus-head" title="Domus" photo={{ src: '/images/domus-blueprint.webp', alt: 'Blueprint of a Domus', width: 1448, height: 1086 }}>
+  <PageHead title="Domus">
     <p>Your permanent base inside JUVANTIA. Build a structure on a licensed sector — charge your Robulus, run a business, shape the park's cityscape.</p>
+    <DomusView slot="view" />
   </PageHead>
 
   <div class="page-section wrap">
