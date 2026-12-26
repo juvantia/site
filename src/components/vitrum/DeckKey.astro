@@ -14,17 +14,21 @@ interface Props {
   chevron?: 'right' | 'out' | 'down' | 'none';
   popoverTarget?: string;
   submit?: boolean;
+  button?: boolean;
+  copyText?: string;
   class?: string;
 }
 
-const { id, title, href, note, label, external = false, disabled = false, chevron = 'right', popoverTarget, submit = false, class: className = '' } = Astro.props;
-const Tag = disabled ? 'div' : popoverTarget || submit ? 'button' : href ? 'a' : 'div';
+const { id, title, href, note, label, external = false, disabled = false, chevron = 'right', popoverTarget, submit = false, button = false, copyText, class: className = '' } = Astro.props;
+const Tag = disabled ? 'div' : popoverTarget || submit || button || copyText ? 'button' : href ? 'a' : 'div';
 const linkAttrs = Tag === 'a'
   ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
   : submit && Tag === 'button'
     ? { type: 'submit' }
-  : Tag === 'button'
+  : popoverTarget && Tag === 'button'
     ? { type: 'button', popovertarget: popoverTarget, 'aria-controls': popoverTarget, 'aria-haspopup': 'menu' }
+  : Tag === 'button'
+    ? { type: 'button', ...(copyText ? { 'data-copy-text': copyText } : {}) }
     : { 'aria-disabled': 'true', role: 'group' };
 const chevronIcon = chevron === 'out' ? 'arrow-up-right' : chevron === 'down' ? 'chevron-down' : 'chevron-right';
 const hasIcon = Astro.slots.has('icon');

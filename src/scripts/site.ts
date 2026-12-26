@@ -9,6 +9,7 @@ import { mountPhoneDock, mountTopDock } from './vitrum/docks';
 import { heroParallax, mountEntrances } from './vitrum/motion';
 import { mountFaq } from './vitrum/faq';
 import { mountDownloadMenu } from './vitrum/download-menu';
+import { mountCopyCommand } from './vitrum/copy-command';
 import { mountWaitlist } from './vitrum/waitlist';
 import { mountWaitlistLetter } from './vitrum/waitlist-letter';
 import { mountDiagram } from './vitrum/diagram';
@@ -34,6 +35,7 @@ const start = () => {
   each('[data-pane]', mountPane);
   each('[data-deck-key]', mountDeckKey);
   each('[data-download-menu]', mountDownloadMenu);
+  each('[data-copy-command]', mountCopyCommand);
   each('[data-switch]', mountSwitch);
   each('[data-faq]', mountFaq);
   each('[data-waitlist]', mountWaitlist);

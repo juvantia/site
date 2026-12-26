@@ -28,6 +28,8 @@ const DECK: Download[] = [
   { id: 'windows', note: 'Get it for', title: 'Windows', icon: 'windows', url: 'https://apps.microsoft.com/detail/9PGZ8LQ3V91B' },
 ];
 
+const CLI_INSTALL_COMMAND = 'curl -fsSL https://releases.juvantia.org/install.sh | sh';
+
 // The QR placeholder as the site always had it: finder squares and a scatter of modules on a 29 × 29 grid.
 const QR_MODULES = [
   [10, 4, 1, 1], [12, 4, 1, 1], [14, 4, 1, 1], [16, 4, 1, 1], [4, 10, 1, 1], [4, 12, 1, 1], [4, 14, 1, 1], [4, 16, 1, 1],
@@ -43,7 +45,7 @@ const FINDERS = [[2, 2], [20, 2], [2, 20]];
 
 <MainLayout
   title="Downloads — JUVANTIA"
-  description="Download official Juvantia ecosystem client applications for mobile (Juvantia Citizen) and desktop (Juvantia Operator Deck)."
+  description="Download official Juvantia ecosystem clients for mobile (Juvantia Citizen), desktop (Juvantia Operator Deck), and terminal (Juvantia CLI)."
   ogImage="https://juvantia.org/images/hero.jpg"
 >
   <PageHead title="Downloads" />
@@ -101,6 +103,25 @@ const FINDERS = [[2, 2], [20, 2], [2, 20]];
               </a>
             </div>
           </div>
+        </div>
+      </Plate>
+
+      <Plate id="cli" title="Juvantia CLI">
+        <div class="download-cli" data-copy-command>
+          <div class="download-cli-row">
+            <div class="vt-field download-cli-field">
+              <span class="download-cli-prompt" aria-hidden="true">$</span>
+              <code class="download-cli-code" data-command-text>{CLI_INSTALL_COMMAND}</code>
+            </div>
+            <DeckKey class="key--cli-copy" title="Copy" copyText={CLI_INSTALL_COMMAND} chevron="none" label="Copy Juvantia CLI install command">
+              <span class="cli-copy-icons" slot="icon">
+                <Icon name="copy" class="cli-copy-icon" />
+                <Icon name="check" class="cli-copy-done" />
+              </span>
+            </DeckKey>
+          </div>
+          <p class="download-cli-targets">macOS · Linux · WSL</p>
+          <span class="vt-sr" role="status" aria-live="polite" data-copy-status></span>
         </div>
       </Plate>
     </div>
