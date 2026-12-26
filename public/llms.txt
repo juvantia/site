@@ -1,110 +1,83 @@
 # JUVANTIA Website Context
 
-This document compiles the core text content of the JUVANTIA main website (`juvantia.org`) and directs AI models to the comprehensive technical documentation and knowledge base.
+This document summarizes the core public content of the JUVANTIA website (`juvantia.org`) and points AI systems to the canonical documentation in Tabularium (`tabularium.juvantia.org`).
 
 ---
 
-## 1. Homepage Overview (https://juvantia.org)
+## 1. Overview (https://juvantia.org/)
 
-Juvantia is a persistent, teleoperated outdoor proving ground spanning 8 hectares of engineered infrastructure. It features a distributed 48 V power grid, full Wi-Fi coverage, and operates with human access restricted during active hours.
+JUVANTIA is an open-access physical proving ground built as a small city for teleoperated rovers (**Robulus**) with no permanent human presence on its streets. Makers, indie teams, universities, and labs deploy physical rovers for R&D, demos, monetization, or entertainment.
 
-### Robulus Roles & Upgrades
-- **Basic Rover:** A simple open-frame Robulus with basic suspension — perfect for driving around the park.
-- **Gripper Module:** Add a gripper module to your Robulus to collect and transport materials.
-- **Waterproof Shell:** Install a protective plastic cover to keep your Robulus safe from rain and splashes.
-- **Omni Wheels:** Use omni wheels for smooth movement without a steering mechanism — common in robotics and easy to control.
-- **Pusher Plate:** Add a front pusher to compete in the Colosseum and move objects by force.
-- **Explorer Setup:** Mount a higher-capacity battery to explore longer routes and cover more of the park.
-- **Acrylic Enclosure:** Build a clear acrylic enclosure to protect electronics — with careful sealing for waterproof performance.
-- **Custom Build:** Join the park economy: complete tasks, provide services, and earn income for your Robulus owner.
+### Terminology
+- **JUVANTIA**: The whole ecosystem — physical proving ground, on-chain economy, and civic layer.
+- **Juvantia Proving Ground (Park)**: External, real-world territory and engineering rules.
+- **Civitas**: Internal city-state governance, statuses, treasury, and civic initiatives.
 
-### Domus Types (Infrastructure)
-- **Workshop:** The heart of industry. A space for crafting, repairing, and upgrading Robulus units to peak performance.
-- **Robulus Apartments:** Efficient, secure housing for your workforce. A rested Robulus is a productive Robulus.
-- **Spare Parts Shop:** Commerce in its purest form. A hub for trading essential components and energy cells.
-- **Private Club:** Where deals are made. An exclusive gathering place for networking, leisure, and influence.
+See the homepage (`https://juvantia.org/`) for current rollout status.
 
 ---
 
-## 2. Robulus Guide (https://juvantia.org/robulus/)
+## 2. Robulus (https://juvantia.org/robulus/)
 
-Robulus is a teleoperated mini-robot for the Juvantia park. You can buy ready-made kits or design and build custom units.
-
-### Components & Customization
-1. **Design a 3D Model of Your Chassis:** Create a custom body for your Robulus optimized for the terrain. Print and assemble it yourself, or hire assembly help from enthusiasts at `marketplace.juvantia.org`. (Tip: Shapr3D is recommended for beginners).
-2. **PCB Design:** Use the Cyber Brick Juvantia Edition PCB for deep customization, or build your own. Custom boards must use the ESP32 S3 CAM module. (Policy: No hand-soldering. Only PCB-based designs are accepted to ensure long-term reliability).
-3. **Build the Platform:** Build a custom platform with any equipment you desire. (Tip: Batteries are optional. Juvantia can provide standard batteries on-site to simplify parcel shipping).
-
-### Deployment Workflow
-1. **Buy or Build:** Acquire a ready-made kit or construct your own.
-2. **Flash the Firmware:** Use the Fabrica service to install Juvantia firmware directly from your browser via USB.
-3. **Send by Parcel:** Ship your Robulus to our European reception location.
-4. **Control in Juvantia:** Connect and operate your robot remotely inside the physical park.
+A **Robulus** is a mobile teleoperated rover operating inside Juvantia Proving Ground:
+- **Standard Dimensions & Weight:** Max **40 × 30 × 30 cm**, max **6.0 kg**, **3S Li-ion (12.6 V, XT30)**.
+- **Wireless Link:** **5 GHz Wi-Fi** for teleoperation/video + **BLE** for Junctum proximity beacons.
+- **Mainboard:** Builders are expected to use the official Juvantia Robulus platform board (ESP32-P4, 4× DRV8871 motor drivers, 8 servo outputs, 6 MOSFET outputs, 3 LED strip outputs, dual MIPI-CSI cameras, audio, IMU, INA226). In exceptional cases, custom boards complying with proving ground specifications are permitted.
+- **Acquisition:** Buy ready-made or pre-owned units (or fractional APU shares) on Trade Hub, rent an active rover, or build a custom rover and ship it by parcel for inspection and APU issuance.
+- **Provisioning:** Devices are created, configured, and flashed through Juvantia tooling and APIs; Fabrica (`fabrica.juvantia.org`) serves as the online read-only inspector.
 
 ---
 
-## 3. Domus Guide (https://juvantia.org/domus/)
+## 3. Domus & Apparatus (https://juvantia.org/domus/)
 
-A Domus is a permanent structure or module built on a licensed sector inside the Juvantia park. It acts as a base to store and charge rovers, or to host commercial activities.
-
-### Core Concepts
-- **Use Cases:** Can be private (storage, workshop) or commercial (repair shop, swap station, private club).
-- **Materials:** Formex plastic and aluminium composite panels are expected, but other suitable materials are permitted.
-- **Grid Connectivity:** Connects to the city grid for power metering and transparent utility billing.
-
-### Sector Licensing
-To install a Domus, co-owners must hold a licensed sector:
-- **Perpetual Sector License:** Perpetual digital ownership of allocation rights.
-- **Term Sector License:** Time-limited lease agreement with renewal options.
-
-### Installation & Specifications
-- **Timeline:** Installation occurs during designated 3-6 month windows before park launch or during scheduled 1-2 day service windows. During standard 24/7 operations, human physical access is restricted.
-- **Visual Design:** Exterior lighting is expected to enhance the night cityscape.
-- **Electrical Standards:** One twisted-pair cable brings 48 V power and the park network (Ethernet PoE) into every Domus and plugs into the Juvantia Domus board inside. Every Domus has a Juvantia dock (4-pin magnetic) at one set height, which charges the rover's battery at 12.6 V.
+- **Domus:** A stationary building, garage, workshop, or multi-unit housing structure built on a licensed Sector.
+  - **Plot Sizes:** Standard plots are **60 × 40 cm**, **60 × 80 cm**, and **60 × 120 cm**. Larger installations, multi-Cella buildings, or settlements use **custom-cut plots**.
+  - **Materials & Portal:** Any safe weather-resistant materials inside your plot footprint; recommended entrance height is **35–40 cm**.
+  - **Mandatory Requirement:** At least one compliant **Juvantia Dock** (4-pin magnetic pogo: 2 pins 12.6 V DC CC/CV charging + 2 pins USB data for wired networking and firmware updates).
+  - **Perpetual Ground Lease (Superficies):** Once a Domus is installed, the Sector owner cannot unilaterally evict the building or raise lease terms; the lease encumbrance transfers on resale.
+  - **Cella Sub-Assets:** Multi-unit Domus buildings support individual compartments (`DM-XXXX-C{N}`), each with its own 100,000 APU passport and isolated owner earnings.
+- **Apparatus:** Stationary automated machines and service stations (chargers, lockers, cleaning bays, sensors).
+- **Wired-Only Policy:** Stationary devices (Domus & Apparatus) connect exclusively via **48 V PoE Ethernet** (**no Wi-Fi**). BLE is used solely for the Junctum proximity beacon. Cameras are permitted.
 
 ---
 
-## 4. Economics (https://juvantia.org/economics/)
+## 4. R&D (https://juvantia.org/rnd/)
 
-The Juvantia economy is built on absolute transparency, ownership rights, and programmable money via EVM smart contracts.
-
-### Euro settlement
-- The entire park economy operates with the configured euro token on the configured blockchain, expressed in EURO.
-- No other tokens are displayed or accepted, eliminating financial spam and keeping the focus on real utility.
-
-### Programmable Contracts
-- **City Contracts:** Automated, ready-to-use Juvantia infrastructure contracts for settlements, leases, and service payments.
-- **Custom Contracts:** An open EVM environment for deploying bespoke agreements and economic logic.
-
-### Biometric Control
-- Every asset transfer, lease, or service payment requires biometric confirmation (FaceID/TouchID) via the owner's personal device, blocking unauthorized access.
-
-### Onboarding Steps (Testnet)
-1. **Enter City:** Log in to the Juvantia app and obtain your deposit address.
-2. **Fund euro:** Transfer the configured euro token to your wallet address.
-3. **Visit Trade Hub:** Trade asset shares, buying and selling as the physical asset capitalization changes.
+Universities and research labs can deploy custom rovers, companion Linux/ROS 2 stacks, or stationary testbeds using wired PoE power/data and the 4-pin magnetic **Juvantia Dock** (12.6 V CC/CV charging + USB data).
 
 ---
 
-## 5. Frequently Asked Questions (https://juvantia.org/faq)
+## 5. Economics & Governance (https://juvantia.org/economics/)
 
-- **Target Audience:** Tech enthusiasts, engineers, makers, and creators operating Robulus remotely for entertainment, automated businesses, or hardware/software R&D.
-- **Pricing & Costs:** Proving ground access is free. Operational costs include standard platform service taxes and physical asset ownership. Electricity is optional if local solar/wind power is utilized.
-- **Ready-Made & Custom Robulus:** Brand-new units can be configured directly inside the park or bought pre-owned on Trade Hub. Custom units can use official chassis/PCB or custom designs using ESP32-P4 microcontrollers.
-- **On-Site Access & Maintenance:** Physical presence is strictly optional; human access inside the perimeter is restricted for safety. Maintenance and deployment are handled by authorized contributors.
-- **Domus Shelters:** Physical shelters on licensed sectors functioning as garages, charging stations, or shops. Fabricated by official contributors or submitted pre-assembled.
-- **APU (Asset Passport Unit):** The secure digital passport for a physical asset (Robulus, Domus, Sector). Certifies property ownership, grants rights to vote on operational decisions, select service providers, and receive service rewards in Euros for active participation.
-- **Currency & Neo-Bank UX:** Invisible Web3 experience displayed in Euros (€). All settlements, rentals, and APU payouts use the configured euro token with biometric authorization (Face ID / fingerprint).
-- **Asset Trading & Fractional APUs:** Full APUs or fractional APU shares can be traded on Trade Hub. Pro-rata earnings are paid automatically to all APU share holders.
-- **Asset Control Rules:** 51% APU stake or co-owner vote determines operational teleoperation rights. Fractional APU owners retain their right to earnings regardless.
-- **Asset Protection:** Park Charter guarantees inviolability of property. Restriction/reassignment requires Multi-Model Tribunal rulings.
-- **Behavioral Standards:** Technology-first and neutral space. Political, national, or religious agendas are prohibited.
+- **Settlement Currency:** Configured Euro-pegged stablecoin (`EURO_TOKEN`) on the configured EVM blockchain using exact integer base units. Production targets MiCA-regulated Euro e-money tokens.
+- **Non-Custodial Smart Accounts:** Biometric Passkey confirmation via ERC-4337 ZeroDev Kernel smart accounts with sponsored gas for eligible operations.
+- **APU Ownership Standard:** Every physical asset (Robulus, Domus, Cella, Apparatus) and Sector is tokenized into exactly **100,000 APU** (`1 APU = 0.001%`).
+- **Unified Pool vs. Consortium:** Individual assets route net revenue directly into a single unified owners' pool (**owner earnings**) inside `JuvantiaRevenueDistributor`. Only **Consortia** maintain two separate accounts (operating treasury + owners' revenue reserve).
+- **Trade Hub:** Decentralized limit-order marketplace for fractional APU shares in euro with **0% platform commission**.
+- **Control & Leasing:** Co-owners appoint an **Operator** and enable leasing by **≥ 50.001%** APU share vote. During an active rental, rental payments earn the asset owners' pool while Cloud Menu service sales earn the active renter; only the single shared Cloud Menu is editable by the renter.
+- **Identity & Communities:** Citizens, Consortia, and Syndicates are identified by **Civitas ID** and unique 64×64 pixel-art **Phalera** emblems (replacing avatars and usernames). Consortia have no unilateral Petty spend path; Syndicates use 6 fixed numeric grades (1–6), 2 weight presets, and two-phase invitations via Cursus Publicus.
+- **Funding & Withdrawals:** On-chain transfer of `EURO_TOKEN` is supported; bank card on/off-ramps are planned for mainnet.
+- **Taxes & Treasury:** Published tax categories live in `JuvantiaPaymentRegistry`; tax proceeds go directly to the auditable `JuvantiaAerarium` treasury.
 
 ---
 
-## 6. Technical Documentation & Codex (Tabularium)
+## 6. Entertainment & Stonecracy (https://juvantia.org/entertainment/)
 
-For the complete technical specifications, rules of conduct, citizen manuals, smart contract addresses, and API references, please visit the JUVANTIA Tabularium:
+- **Stonecracy:** A permanent civic-influence game layer. Physical stones placed after Operator maintenance windows are recovered by rovers and delivered by appointment to the **Civitas intake facility** for non-monetary influence over public proving ground decisions (e.g., what to build next or which street to upgrade).
+- **The Colosseum:** A voluntary arena zone where combat damage between rovers is outside standard property protections; neutrality and prohibited-payload safety rules still apply.
+
+---
+
+## 7. Frequently Asked Questions (https://juvantia.org/faq/)
+
+See `https://juvantia.org/faq/` for concise answers on eligibility, costs, Robulus specs, shipping, Domus shelters, APU ownership, 50.001% operator voting, property inviolability, neutrality rules, and the Colosseum.
+
+---
+
+## 8. Canonical Documentation (Tabularium)
 
 - [Tabularium Index (llms.txt)](https://tabularium.juvantia.org/llms.txt)
-- [Full Consolidated Context (llms-full.txt)](https://tabularium.juvantia.org/llms-full.txt)
+- [Full Documentation Context (llms-full.txt)](https://tabularium.juvantia.org/llms-full.txt)
+- [Full Documentation Context (llms-full.md)](https://tabularium.juvantia.org/llms-full.md)
+- [Public API Docs](https://api.juvantia.org/docs)
+- [Interactive 3D Presentation](https://presentation.juvantia.org/)
